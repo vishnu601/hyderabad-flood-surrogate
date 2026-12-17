@@ -24,12 +24,12 @@ import sim_lib as L  # noqa: E402
 
 DEMO = os.path.join(L.ROOT, "demo")
 DATA = os.path.join(DEMO, "data")
-STORMS = ["real_20201014", "real_20201018", "real_20201014_lowdrain", "design_T25_3h", "design_T10_24h", "cell_2",
+STORMS = ["real_20201014", "real_20201018", "real_20201014_lowdrain", "design_T25_3h", "design_T10_24h", "cell_2", "cell_18",
           "real_20230721", "design_T100_3h", "real_20220723"]
 NAMES = {
     "real_20201014": "13–14 Oct 2020 cloudburst (gauges)", "real_20201018": "17–18 Oct 2020 second storm (gauges)",
     "real_20201014_lowdrain": "13–14 Oct 2020, drains at half capacity", "design_T25_3h": "Design storm: 25-year, 3 hours",
-    "design_T10_24h": "Design storm: 10-year, 24 hours", "cell_2": "Moving storm cell, 120 mm/h peak",
+    "design_T10_24h": "Design storm: 10-year, 24 hours", "cell_2": "Moving storm cell, 120 mm/h peak", "cell_18": "Slow moving storm cell, 50 mm/h peak, 5 hours",
     "real_20230721": "20–21 Jul 2023 (gauges)", "design_T100_3h": "Design storm: 100-year, 3 hours",
     "real_20220723": "22–23 Jul 2022 (gauges)",
 }

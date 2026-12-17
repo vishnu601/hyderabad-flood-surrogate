@@ -92,7 +92,7 @@ def alt_block(total_24, dur_h):
     return b
 
 
-def moving_cell(s, peak_mmph, speed_kmh, heading_deg, sigma_km, hours, start_offset_km=-35):
+def moving_cell(s, peak_mmph, speed_kmh, heading_deg, sigma_km, hours, start_offset_km=-35, lateral_km=0.0):
     clon, clat = R.coarse_centres(s)
     x, y = R._xy_km(clon, clat)
     x0, y0 = x.mean(), y.mean()
@@ -101,7 +101,8 @@ def moving_cell(s, peak_mmph, speed_kmh, heading_deg, sigma_km, hours, start_off
     out = np.zeros((steps,) + clon.shape, "float32")
     for k in range(steps):
         d = start_offset_km + speed_kmh * (k + 0.5) / 4
-        cx, cy = x0 + d * np.sin(th), y0 + d * np.cos(th)
+        cx = x0 + d * np.sin(th) + lateral_km * np.cos(th)
+        cy = y0 + d * np.cos(th) - lateral_km * np.sin(th)
         out[k] = peak_mmph / 4 * np.exp(-((x - cx) ** 2 + (y - cy) ** 2) / (2 * sigma_km ** 2))
     return out
 
@@ -182,6 +183,32 @@ def plan():
     return df
 
 
+def add_cells(n=14, seed=11):
+    """Append n more moving cells to scenarios.csv (existing storms untouched). Track passes the centre line
+    (shifted sideways by lateral_km) at mid-storm. Last 3: 1 val, 2 test; the rest train."""
+    s = L.static()
+    df = pd.read_csv(CSV)
+    have = [int(i.split("_")[1]) for i in df.id if i.startswith("cell_") and i.split("_")[1].isdigit()]
+    rng = np.random.default_rng(seed)
+    rows = []
+    for k in range(n):
+        sid = f"cell_{max(have) + 1 + k}"
+        pk, sp, hd = float(rng.uniform(40, 150)), float(rng.uniform(8, 40)), float(rng.uniform(0, 360))
+        sg, hrs, lat = float(rng.uniform(3, 10)), int(rng.choice([3, 4, 5])), float(rng.uniform(-15, 15))
+        rr = moving_cell(s, pk, sp, hd, sg, hrs, start_offset_km=-sp * hrs / 2, lateral_km=lat)
+        d = os.path.join(RUNS, sid); os.makedirs(d, exist_ok=True)
+        np.save(os.path.join(d, "rain_coarse.npy"), rr.astype("float32"))
+        dm = rr.mean((1, 2))
+        split = "train" if k < n - 3 else "val" if k == n - 3 else "test"
+        rows.append(dict(id=sid, cls="design_cell", split=split, parent="", start="", rain_steps=rr.shape[0], t_out=rr.shape[0] + TAIL,
+                         rain_mean_mm=round(float(dm.sum()), 1), rain_max_cell_mm=round(float(rr.sum(0).max()), 1),
+                         peak_15min_mean_mm=round(float(dm.max()), 2), amc="II", antecedent_5d_mm="", drain="mid", scale=1.0,
+                         note=f"moving cell: peak {pk:.0f} mm/h, {sp:.0f} km/h towards {hd:.0f} deg, sigma {sg:.1f} km, {hrs} h, track {lat:+.0f} km off centre"))
+    new = pd.DataFrame(rows)
+    pd.concat([df, new], ignore_index=True).to_csv(CSV, index=False)
+    return new
+
+
 def run_one(sid):
     d = os.path.join(RUNS, sid)
     if os.path.exists(os.path.join(d, "result.txt")):
@@ -202,9 +229,12 @@ def run_one(sid):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true")
+    ap.add_argument("--add-cells", type=int, default=0)
     ap.add_argument("--dry", type=int, default=0)
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
+    if a.add_cells:
+        print(add_cells(a.add_cells)[["id", "split", "rain_mean_mm", "rain_max_cell_mm", "note"]].to_string())
     if a.plan or not os.path.exists(CSV):
         df = plan()
         print(df[["id", "cls", "split", "rain_mean_mm", "rain_max_cell_mm", "peak_15min_mean_mm", "amc", "drain"]].to_string())

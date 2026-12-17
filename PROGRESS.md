@@ -105,3 +105,16 @@ Up from 20 % (mid) and stable across drain settings, but still **FAIL**: below 7
 Per storm CSI / peak-area: Oct 2020 13–14 0.91 / −3 %; Oct 2020 17–18 0.89 / −3 %; Oct 2020 low drains 0.90 / −8 %; T10 24 h 0.95 / −1 %; T25 3 h 0.95 / +1 %; moving cell 2 0.57 / −11 %. Meets the CSI 0.80 and ±15 % peak-area targets **against the simulator** on average; the moving cell is still the weak storm.
 AI on the Oct 2020 places test: 10 / 15 (67 %) vs random 95th percentile 67 % → **FAIL** (not above random, below 70 %). Demo data re-exported with v2.
 Still to fix for real-world accuracy: sub-daily rain timing (IMERG, needs a NASA Earthdata login), Osman/Himayat Sagar releases, lake full-tank levels, checked place and gauge locations.
+
+## More moving storm cells (17 Dec 2026)
+Added 14 moving cells (`make_storms.py --add-cells 14`, seed 11): peak 40–150 mm/h, 8–40 km/h, any direction, sigma 3–10 km, 3–5 h, tracks up to 15 km off centre. Existing storms untouched. All pass the mass check (0.0000 %). cell_17 floods nothing (0 km²), so it was swapped to training and cell_12 (21 km²) made a test storm instead — decided on flood size only, before any model results. Now 64 storms: 51 train, 5 val, 8 test (3 moving cells).
+Retrained (same settings, 12,000 steps). Test, 8 held-out storms, scored against the SIMULATOR (previous run in `runs/model_v2/`):
+
+| Method | CSI | POD | FAR | Wet RMSE (m) | Peak-area error | Max-depth CSI |
+|---|---|---|---|---|---|---|
+| **Surrogate** | **0.852** | 0.905 | 0.068 | 0.188 | −4.3 % | 0.837 |
+| Nearest training storm | 0.548 | 0.628 | 0.258 | 0.556 | −13.3 % | 0.543 |
+| Always dry | 0.000 | 0.000 | – | 1.004 | −100 % | 0.000 |
+
+Moving cells (CSI / peak area): cell_2 0.68 / −11 % (was 0.57 / −11 %); cell_12 0.75 / −13 %; cell_18 0.78 / +2 %. Other storms unchanged within ±0.01 CSI. Mean CSI is slightly lower than the 6-storm 0.863 because the test set now holds 3 cells, the hardest kind — not comparable one-to-one. Cells remain the weakest class and are below the 0.80 target.
+AI on the Oct 2020 places test: unchanged, 10 / 15 (67 %) vs random 95th percentile 67 % → FAIL. Demo now also offers cell_18 (held-out test).
