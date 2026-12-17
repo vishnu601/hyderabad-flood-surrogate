@@ -1,0 +1,59 @@
+# Every value here is ASSUMED unless a source is named. CLAUDE.md: "put every one in
+# configs/assumptions.yaml with its source or the word 'assumed'". Replace with official data when it arrives.
+
+terrain:
+  built_up_percentile: {value: 20, source: "CLAUDE.md trap 2 (suggested starting value)", note: "In 150 m cells with >50% built-up, use the 20th percentile of the 30 m heights instead of the mean"}
+  bridge_buffer_m: {value: 30, source: "guide D2.2 step 5 (15-30 m)"}
+  bridges_removed: {value: "OSM highway ways tagged bridge=*", source: "osm.json", note: "Railway and metro viaducts were not downloaded, so they are not removed"}
+
+burn_depth_m:   # guide D2.2 step 7 / D4.4. Real nala depths are a GHMC request.
+  river: {value: 3.0, source: "assumed (guide: Musi and major nalas 2-4 m)"}
+  canal: {value: 1.5, source: "assumed"}
+  drain: {value: 1.5, source: "assumed (OSM waterway=drain = most mapped nalas)"}
+  stream: {value: 1.0, source: "assumed (guide: minor drains 0.5-1 m)"}
+
+lakes:
+  sources: "OSM natural=water / landuse=reservoir (excluding water=river, canal, wastewater) plus JRC occurrence >= 50 %"
+  bed_depth_m: {value: 2.0, source: "assumed (guide D5.3: 2-4 m kuntas, 4-8 m big tanks; no bathymetry)"}
+  initial_freeboard_m: {value: 0.5, source: "guide D5.3 monsoon default (FTL - 0.5 m)", note: "Scenario variable: 0.0 (full), 0.5, 1.5 (pre-monsoon)"}
+  lake_mask_threshold: {value: 0.5, source: "guide D1 (fraction >= 0.5)"}
+  outflow: "No weirs modelled: lakes are DEM depressions; water spills over the lowest rim (guide D5.5 option 1)"
+
+soil:
+  texture_to_hsg: {source: "guide D8.2", value: "sand/loamy sand A; sandy loam B; loam/silt loam B; sandy clay loam C; clay loam and finer D"}
+  missing_soil_hsg: {value: "C", source: "assumed", note: "SoilGrids has no data for 23 % of the study area (city core). Urban fill is compacted; guide says red sandy loams are B/C"}
+  bare_rock_hsg: {value: "D", source: "guide D8.2 (rock outcrop)"}
+  layer_used: {value: "0-5 cm", source: "assumed (top layer controls infiltration)"}
+
+curve_number:   # TR-55 AMC II, guide B5.2. ESA class -> table row is our choice:
+  lambda_ia: {value: 0.2, source: "TR-55 classic (guide C7.3); tables are tied to 0.2"}
+  aggregation: {value: "runoff-weighted at P = 50 mm", source: "guide D1"}
+  built_up: {row: "Commercial / dense urban (85% impervious)", A: 89, B: 92, C: 94, D: 95}
+  tree: {row: "Woods, good", A: 30, B: 55, C: 70, D: 77}
+  shrub: {row: "Open space, good", A: 39, B: 61, C: 74, D: 80, note: "assumed row"}
+  grass: {row: "Open space, good", A: 39, B: 61, C: 74, D: 80}
+  crop: {row: "Cropland (row crops)", A: 67, B: 78, C: 85, D: 89}
+  bare: {row: "Bare soil / rock", A: 77, B: 86, C: 91, D: 94}
+  water: {value: 100}
+  wetland: {value: 85, source: "assumed"}
+
+manning_n: {source: "guide D7 table", built_up: 0.10, tree: 0.10, shrub: 0.06, grass: 0.035, crop: 0.04, bare: 0.03, water: 0.03, wetland: 0.07, nala_cells: {value: 0.035, source: "assumed (channel)"}}
+impervious_frac: {source: "guide D7 table", built_up: 0.85, bare: 0.30, water: 1.0, others: 0.0}
+
+drains:
+  capacity_mmph_mid: {value: 20, source: "assumed (guide C7.9: 12-25 mm/h older drains)", note: "Applied as capacity x built-up fraction of the cell"}
+  scenario_multipliers: {low: 0.5, mid: 1.0, high: 1.5, source: "VALIDATION.md: run low/mid/high drain capacity"}
+
+reservoirs:
+  releases: {value: "none in v1", source: "assumed", note: "Osman Sagar / Himayat Sagar release records are a government request (HMWSSB). Oct 2020 had real releases, so v1 under-represents Musi flooding."}
+
+boundaries:
+  type: "free outflow on all four edges: ghost cell 0.15 m lower (1 per mille slope), zero depth"
+  source: "assumed (CLAUDE.md trap 6: let water leave)"
+
+rain:
+  recipe: "VALIDATION.md: daily totals from gauges, hourly shape from Open-Meteo, scaled per day"
+  gauge_locations: {source: "places.json name match, NOT checked by a person", note: "Mandal names matched to OSM place points; unmatched mandals dropped"}
+  spatial_interpolation: {value: "inverse distance, power 2, 8 nearest gauges", source: "assumed"}
+  subdaily_ratio_for_design_storms: {value: "P_t = P_24 * (t/24)^(1/3)", source: "IMD empirical reduction formula (common Indian practice)"}
+  design_24h_depths: {source: "Gumbel fit to annual maxima of daily gauge rain, 2018-2026, pooled over Hyderabad-area mandals", note: "9 years only: return periods above 10 years are extrapolations"}
