@@ -1,0 +1,63 @@
+key,mandal,lon,lat,matched_name,rank,source
+hyde|amberpet,amberpet,78.5068193,17.3860234,Amberpet mandal,0,places_extra.json
+hyde|ameerpet,ameerpet,78.4471662,17.4424432,Ameerpet mandal,0,places_extra.json
+hyde|asifnagar,asifnagar,78.4439024,17.384175,Asif Nagar mandal,0,places_extra.json
+hyde|bahadurpura,bahadurpura,78.446742,17.3494855,Bahadurpura mandal,0,places_extra.json
+hyde|bandlaguda,bandlaguda,78.4871825,17.3226883,Bandlaguda mandal,0,places_extra.json
+hyde|charminar,charminar,78.4857935,17.3618464,Charminar mandal,0,places_extra.json
+hyde|golkonda,golkonda,78.4068066,17.3823276,Golconda mandal,0,places_extra.json
+hyde|himayatnagar,himayatnagar,78.4891858,17.4041877,Himayatnagar mandal,0,places_extra.json
+hyde|khairatabad,khairatabad,78.4415043,17.427338,Khairatabad mandal,0,places_extra.json
+hyde|maredpally,maredpally,78.5231946,17.4449406,Marredpally mandal,0,places_extra.json
+hyde|marredpally,marredpally,78.5231946,17.4449406,Marredpally mandal,0,places_extra.json
+hyde|musheerabad,musheerabad,78.5067078,17.4183009,Musheerabad mandal,0,places_extra.json
+hyde|nampally,nampally,78.4789296,17.3849981,Nampally mandal,0,places_extra.json
+hyde|saidabad,saidabad,78.5088584,17.3642274,Saidabad mandal,0,places_extra.json
+hyde|secunderabad,secunderabad,78.4848445,17.435015,Secunderabad mandal,0,places_extra.json
+hyde|shaikpet,shaikpet,78.4211321,17.4135629,Shaikpet mandal,0,places_extra.json
+hyde|tirumalagiri,tirumalagiri,78.4906363,17.4640695,Tirumalagiri mandal,0,places_extra.json
+medc|alwal,alwal,78.5278983,17.5152396,Alwal mandal,0,places_extra.json
+medc|bachpalle,bachpalle,78.3735341,17.5307721,Bachupally mandal,0,places_extra.json
+medc|balanagar,balanagar,78.4562418,17.4662492,Balanagar mandal,0,places_extra.json
+medc|dundigalgandimaisamma,dundigalgandimaisamma,78.4313066,17.5823159,Dundigal mandal,0,places_extra.json
+medc|ghatkesar,ghatkesar,78.6897573,17.4331446,Ghatkesar mandal,0,places_extra.json
+medc|kapra,kapra,78.5813437,17.500566,Kapra mandal,0,places_extra.json
+medc|keesara,keesara,78.6474597,17.5150773,Keesara mandal,0,places_extra.json
+medc|kukatpally,kukatpally,78.4046065,17.4824749,Kukatpally mandal,0,places_extra.json
+medc|malkajgiri,malkajgiri,78.5327675,17.4687009,Malkajgiri mandal,0,places_extra.json
+medc|medchal,medchal,78.4707262,17.6288897,Medchal mandal,0,places_extra.json
+medc|medipally,medipally,78.5946838,17.4206542,Medipally mandal,0,places_extra.json
+medc|muduchinthalapally,muduchinthalapally,78.6648771,17.6357009,Muduchinthalapally,0,places_extra.json
+medc|qutballapur,qutballapur,78.4447861,17.5212029,Quthbullapur mandal,0,places_extra.json
+medc|quthbullapur,quthbullapur,78.4447861,17.5212029,Quthbullapur mandal,0,places_extra.json
+medc|shamirpet,shamirpet,78.5750455,17.6170342,Shamirpet mandal,0,places_extra.json
+medc|uppal,uppal,78.5541276,17.4173495,Uppal mandal,0,places_extra.json
+rang|abdullapurmet,abdullapurmet,78.6604861,17.3194989,Abdullapurmet mandal,0,places_extra.json
+rang|balapur,balapur,78.4903321,17.2860217,Balapur mandal,0,places_extra.json
+rang|chevella,chevella,78.1130187,17.321637,Chevella mandal,0,places_extra.json
+rang|gandipet,gandipet,78.3242389,17.3810417,Gandipet mandal,0,places_extra.json
+rang|hayathnagar,hayathnagar,78.5754018,17.3271245,Hayathnagar mandal,0,places_extra.json
+rang|ibrahimpatnam,ibrahimpatnam,78.6664598,17.1921311,Ibrahimpatnam mandal,0,places_extra.json
+rang|kandukur,kandukur,78.4956264,17.0811395,Kandukur mandal,0,places_extra.json
+rang|kondurg,kondurg,78.0544766,17.0932325,Kondurg mandal,0,places_extra.json
+rang|kothur,kothur,78.2885964,17.1324482,Kothur mandal,0,places_extra.json
+rang|maheshwaram,maheshwaram,78.4338212,17.1350798,Maheshwaram,2,places_extra.json
+rang|manchal,manchal,78.7484039,17.1030507,Manchal mandal,0,places_extra.json
+rang|moinabad,moinabad,78.2792372,17.321115,Moinabad mandal,0,places_extra.json
+rang|nandigama,nandigama,78.2389243,17.135696,Nandigama mandal,0,places_extra.json
+rang|rajendranagar,rajendranagar,78.4193502,17.3200704,Rajendranagar mandal,0,places_extra.json
+rang|saroornagar,saroornagar,78.5474954,17.3584948,Saroornagar mandal,0,places_extra.json
+rang|serilingampally,serilingampally,78.3394853,17.4659399,Serilingampalle mandal,0,places_extra.json
+rang|shabad,shabad,78.1526114,17.1717509,Shabad mandal,0,places_extra.json
+rang|shamshabad,shamshabad,78.334904,17.2338852,Shamshabad mandal,0,places_extra.json
+rang|shankarpalle,shankarpalle,78.1620526,17.4406528,Shankarpalle mandal,0,places_extra.json
+sang|ameenapur,ameenapur,78.3241948,17.523826,Ameenapur,2,places_extra.json
+sang|chowtakur,chowtakur,78.0959184,17.7094916,Chowtakur mandal,0,places_extra.json
+sang|gummadidala,gummadidala,78.3813149,17.6806382,Gummadidala mandal,0,places_extra.json
+sang|jinnaram,jinnaram,78.3084029,17.6002372,Jinnaram mandal,0,places_extra.json
+sang|kandi,kandi,78.1447843,17.5706507,Kandi mandal,0,places_extra.json
+sang|patancheruvu,patancheruvu,78.2148461,17.5457945,Patancheruvu mandal,0,places_extra.json
+sang|ramachandrapuram,ramachandrapuram,78.2621016,17.478721,Ramachandrapuram mandal,0,places_extra.json
+sang|sangareddy,sangareddy,78.1034242,17.6134027,Sangareddy mandal,0,places_extra.json
+yada|bibinagar,bibinagar,78.8120654,17.4570965,Bibinagar mandal,0,places_extra.json
+yada|bommalaramaram,bommalaramaram,78.7602323,17.5874133,Bommalaramaram mandal,0,places_extra.json
