@@ -1,0 +1,35 @@
+place,date,cause,matched_query,osm_name,n_osm_points,lat,lon,match_status,location_checked_by
+"Nadeem Colony, Tolichowki",2020-10-13,low_ground_or_lake,Tolichowki,Tolichowki,2,17.4002904,78.4118051,matched,UNCHECKED
+Tolichowki,2020-10-13,lake_spillover,Tolichowki,Tolichowki,2,17.4002904,78.4118051,matched,UNCHECKED
+Al Jubail Colony,2020-10-13,nala_overflow,Al Jubail Colony,Al Jubail Colony,2,17.3272199,78.4714597,matched,UNCHECKED
+Rasoolpura,2020-10-13,nala_overflow,Rasoolpura,Rasoolpura,2,17.4471569,78.4786038,matched,UNCHECKED
+Chaderghat,2020-10-13,river_overflow,Chaderghat,Chaderghat,2,17.3820325,78.4925338,matched,UNCHECKED
+Moosarambagh,2020-10-13,river_overflow,Moosarambagh,Moosarambagh,2,17.3743532,78.5160835,matched,UNCHECKED
+Balapur,2020-10-13,lake_spillover,Balapur,Balapur,1,17.3096061,78.4999427,matched,UNCHECKED
+Osman Nagar,2020-10-13,lake_spillover,Osman Nagar,Osman Nagar,1,17.4418133,78.2782231,matched,UNCHECKED
+Saroornagar,2020-10-13,lake_spillover,Saroornagar,Saroor Nagar,2,17.3564017,78.5318948,matched,UNCHECKED
+Bowenpally Lake catchment,2020-10-13,lake_spillover,,,0,,,no OSM match,UNCHECKED
+Hashamabad,2020-10-13,tank_breach,,,0,,,no OSM match,UNCHECKED
+Bandlaguda,2020-10-13,tank_breach,Bandlaguda,Bandlaguda,6,17.3470051,78.47808583333334,ambiguous,UNCHECKED
+Hafiz Baba Nagar,2020-10-13,tank_breach,Hafiz Baba Nagar,Hafiz Baba Nagar,2,17.3265375,78.4911022,matched,UNCHECKED
+Alinagar,2020-10-13,unknown,,,0,,,no OSM match,UNCHECKED
+Subhan Colony,2020-10-13,nala_overflow,,,0,,,no OSM match,UNCHECKED
+Crystal Garden,2020-10-13,nala_overflow,,,0,,,no OSM match,UNCHECKED
+L. B. Nagar,2020-10-13,unknown,L. B. Nagar,LB Nagar,2,17.3501617,78.5510938,matched,UNCHECKED
+Omer Colony,2020-10-13,unknown,,,0,,,no OSM match,UNCHECKED
+Nabeel Colony,2020-10-13,unknown,,,0,,,no OSM match,UNCHECKED
+Falaknuma,2020-10-13,unknown,Falaknuma,Falaknuma,4,17.333653,78.4677481,matched,UNCHECKED
+Gazi-e-Millat Colony,2020-10-13,unknown,,,0,,,no OSM match,UNCHECKED
+Ahmed Colony,2020-10-13,unknown,,,0,,,no OSM match,UNCHECKED
+Hakeempet Kunta,2020-10-13,unknown,,,0,,,no OSM match,UNCHECKED
+Kompally,2020-10-14,unknown,,,0,,,no OSM match,UNCHECKED
+Vanasthalipuram,2020-10-14,unknown,Vanasthalipuram,Vanasthalipuram,2,17.3303179,78.568278,matched,UNCHECKED
+Hafiz Baba Nagar,2020-10-17,tank_breach,Hafiz Baba Nagar,Hafiz Baba Nagar,2,17.3265375,78.4911022,matched,UNCHECKED
+Gulshan Iqbal Colony,2020-10-17,tank_breach,,,0,,,no OSM match,UNCHECKED
+Omer Colony,2020-10-17,tank_breach,,,0,,,no OSM match,UNCHECKED
+Lalithabagh,2020-10-17,tank_breach,Lalithabagh,Lalitabagh,2,17.3439255,78.4870307,matched,UNCHECKED
+Phoolbagh,2020-10-17,unknown,Phoolbagh,Phool Bagh,2,17.3336621,78.4858797,matched,UNCHECKED
+Indira Nagar,2020-10-17,unknown,Indira Nagar,Indira Nagar,20,17.40539716,78.49254958000002,ambiguous,UNCHECKED
+Shivaji Nagar,2020-10-17,unknown,Shivaji Nagar,Shivaji Nagar,7,17.450880985714285,78.44948654285714,ambiguous,UNCHECKED
+Rajiv Nagar,2020-10-17,unknown,Rajiv Nagar,Rajiv Nagar,2,17.5049395,78.5121052,matched,UNCHECKED
+Al Jubail Colony,2020-10-18,nala_overflow,Al Jubail Colony,Al Jubail Colony,2,17.3272199,78.4714597,matched,UNCHECKED

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyderabad Flood Prototype</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --sim: #257de0; --ai: #f47230; --rain: #6aabf1; --warn: #fbb315; --crit: #dc3c3d;
+  --d1: #b6d5f8; --d2: #84b9f3; --d3: #519ced; --d4: #2370cd; --d5: #1757ac; --d6: #0e3d7e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --sim: #338ced; --ai: #e76624; --rain: #519ced; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--page); color: var(--ink); }
+header { display: flex; align-items: baseline; gap: 14px; padding: 14px 20px 6px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; border: 1px solid var(--axis); color: var(--ink2); }
+.badge.strong { border-color: var(--warn); color: var(--ink); }
+main { display: grid; grid-template-columns: minmax(0, 760px) minmax(320px, 1fr); gap: 16px; padding: 8px 20px 20px; }
+@media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 12px 14px; }
+.controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+select, button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+button[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.seg { display: inline-flex; } .seg button { border-radius: 0; } .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+.timeline { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.timeline input { flex: 1; }
+#tlabel { min-width: 190px; font-variant-numeric: tabular-nums; color: var(--ink2); }
+.mapwrap { position: relative; width: 100%; }
+#map { width: 100%; height: auto; display: block; border-radius: 6px; image-rendering: pixelated; cursor: crosshair; }
+#tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--axis); border-radius: 6px; padding: 4px 8px; font-size: 12px; display: none; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+.legend { display: flex; gap: 2px; align-items: center; margin-top: 8px; font-size: 12px; color: var(--ink2); flex-wrap: wrap; }
+.legend span.sw { width: 26px; height: 10px; display: inline-block; border-radius: 2px; }
+.legend .lab { margin: 0 8px 0 3px; }
+h2 { font-size: 13px; margin: 0 0 6px; color: var(--ink2); font-weight: 600; text-transform: none; }
+.side { display: flex; flex-direction: column; gap: 12px; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 13px; }
+.kv div:nth-child(odd) { color: var(--ink2); }
+svg text { fill: var(--ink2); font-size: 11px; }
+.worst { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.worst li { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px solid var(--grid); cursor: pointer; }
+.worst li:hover { color: var(--sim); }
+.worst .v { font-variant-numeric: tabular-nums; }
+.note { font-size: 12px; color: var(--ink2); }
+footer { padding: 0 20px 24px; font-size: 12px; color: var(--ink2); max-width: 1200px; }
+.lgd { display: flex; gap: 14px; font-size: 12px; color: var(--ink2); margin-bottom: 4px; }
+.lgd i { display: inline-block; width: 14px; height: 2px; vertical-align: middle; margin-right: 5px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hyderabad flood prototype</h1>
+  <span class="badge strong">Prototype — not a warning system</span>
+  <span class="badge" id="srcbadge">Showing: simulation</span>
+</header>
+<main>
+  <section class="card">
+    <div class="controls">
+      <label for="storm" class="note">Storm</label>
+      <select id="storm"></select>
+      <div class="seg" role="group" aria-label="Source">
+        <button id="bSim" aria-pressed="true">Simulation</button>
+        <button id="bAi" aria-pressed="false">AI surrogate</button>
+      </div>
+      <button id="play">▶ Play</button>
+    </div>
+    <div class="timeline">
+      <input id="t" type="range" min="0" max="0" value="0" aria-label="Time step">
+      <span id="tlabel">–</span>
+    </div>
+    <div class="mapwrap">
+      <canvas id="map"></canvas>
+      <div id="tip"></div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <p class="note">Water depth on a 150 m grid, every 15 minutes. Flooded = 0.15 m or more. Lakes (grey-blue) are masked: normal lake water is not counted as flooding. Dashed box = study area. Click the map for depth over time at a point.</p>
+  </section>
+  <section class="side">
+    <div class="card">
+      <h2>Storm</h2>
+      <div class="kv" id="info"></div>
+    </div>
+    <div class="card">
+      <h2>Rain (area average, mm per 15 min)</h2>
+      <svg id="rainChart" width="100%" height="120"></svg>
+    </div>
+    <div class="card">
+      <h2 id="ptTitle">Depth at a point — click the map</h2>
+      <div class="lgd"><span><i style="background:var(--sim)"></i>Simulation</span><span><i style="background:var(--ai)"></i>AI surrogate</span><span><i style="background:var(--crit);height:0;border-top:1px dashed var(--crit)"></i>0.15 m</span></div>
+      <svg id="ptChart" width="100%" height="150"></svg>
+    </div>
+    <div class="card">
+      <h2>Worst-hit areas <span class="note" id="worstMode"></span></h2>
+      <div class="seg" role="group" aria-label="Worst areas mode" style="margin-bottom:6px">
+        <button id="wNow" aria-pressed="true">Now</button><button id="wPeak" aria-pressed="false">Event peak</button>
+      </div>
+      <ul class="worst" id="worst"></ul>
+      <p class="note">Deepest water within 300 m of each OpenStreetMap suburb or neighbourhood point, not counting water inside mapped nalas and rivers.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><b>Read this before trusting a number.</b> The simulation is our own local-inertial flood model run on public data, with many assumed values (drain capacity, nala sizes, lake levels, soil where data is missing) listed in <code>configs/assumptions.yaml</code>. The AI surrogate is trained to copy that simulation; its accuracy scores are measured <b>against the simulation, not against real floods</b>. Real rain gauges set the daily totals of the real storms; the timing within each day comes from a coarse reanalysis. Reservoir releases are not modelled. This is a student prototype for discussion, not a warning system.</p>
+  <p>Data credits: Copernicus DEM GLO-30 (© DLR e.V. / Airbus, provided under COPERNICUS by the European Union and ESA); ESA WorldCover 2021; EC JRC Global Surface Water / Google; SoilGrids (ISRIC); © OpenStreetMap contributors (ODbL); Open-Meteo historical weather API; Telangana Development Planning Society rain gauges via data.telangana.gov.in. Check each licence before any commercial use.</p>
+  <p>Team: Vishnu, Varun and Rishanth (MGIT, Hyderabad).</p>
+</footer>
+<script>
+const BINS = [[0.05,'--d1','5–15 cm'],[0.15,'--d2','15–30 cm'],[0.30,'--d3','30–60 cm'],[0.60,'--d4','0.6–1 m'],[1.0,'--d5','1–2 m'],[2.0,'--d6','> 2 m']];
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+let META, PLACES, NALA, base, cur = {storm:null, src:'sim', t:0, data:{}, pt:null, worstMode:'now', playing:false};
+const cv = document.getElementById('map'), ctx = cv.getContext('2d');
+const $ = id => document.getElementById(id);
+
+async function gunzip(url) {
+  const r = await fetch(url); if (!r.ok) throw new Error(url);
+  const ds = r.body.pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(ds).arrayBuffer());
+}
+function hex2rgb(h){ h=h.replace('#',''); return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]; }
+function binOf(m){ let b=-1; for (let i=0;i<BINS.length;i++) if (m>=BINS[i][0]) b=i; return b; }
+
+async function init() {
+  META = await (await fetch('data/meta.json')).json();
+  PLACES = (await (await fetch('data/places.json')).json());
+  NALA = await gunzip('data/nala.u8.gz');
+  base = new Image(); base.src = 'data/base.png'; await base.decode();
+  cv.width = META.nx * 2; cv.height = META.ny * 2;
+  const sel = $('storm');
+  for (const s of META.storms) { const o = document.createElement('option'); o.value = s.id; o.textContent = s.name + (s.split === 'test' ? '  · held-out test' : '  · training'); sel.appendChild(o); }
+  sel.onchange = () => loadStorm(sel.value);
+  $('t').oninput = e => { cur.t = +e.target.value; draw(); };
+  $('bSim').onclick = () => setSrc('sim'); $('bAi').onclick = () => setSrc('ai');
+  $('wNow').onclick = () => { cur.worstMode='now'; $('wNow').ariaPressed='true'; $('wPeak').ariaPressed='false'; drawWorst(); };
+  $('wPeak').onclick = () => { cur.worstMode='peak'; $('wPeak').ariaPressed='true'; $('wNow').ariaPressed='false'; drawWorst(); };
+  $('play').onclick = togglePlay;
+  cv.addEventListener('mousemove', hover); cv.addEventListener('mouseleave', () => $('tip').style.display='none');
+  cv.addEventListener('click', e => { cur.pt = cellAt(e); drawPoint(); draw(); });
+  $('legend').innerHTML = BINS.map(b => `<span class="sw" style="background:var(${b[1]})"></span><span class="lab">${b[2]}</span>`).join('');
+  await loadStorm(META.storms[0].id);
+}
+
+async function loadStorm(id) {
+  const s = META.storms.find(x => x.id === id); cur.storm = s; cur.data = {};
+  $('tlabel').textContent = 'loading…';
+  cur.data.sim = await gunzip(`data/${id}_sim.u8.gz`);
+  if (s.has_ai) cur.data.ai = await gunzip(`data/${id}_ai.u8.gz`);
+  $('bAi').disabled = !s.has_ai; if (!s.has_ai && cur.src === 'ai') setSrc('sim', true);
+  const N = META.nx * META.ny;
+  for (const k of Object.keys(cur.data)) {   // event-peak per cell
+    const a = cur.data[k], pk = new Uint8Array(N);
+    for (let t = 0; t < s.T; t++) { const o = t * N; for (let i = 0; i < N; i++) if (a[o+i] > pk[i]) pk[i] = a[o+i]; }
+    cur.data[k + '_peak'] = pk;
+  }
+  $('t').max = s.T - 1; cur.t = Math.min(cur.t, s.T - 1);
+  if (!cur.t) { let best=0, bi=0; for (let t=0;t<s.T;t++){ const v = areaAt(cur.data.sim, t); if (v>best){best=v;bi=t;} } cur.t = bi; }
+  $('t').value = cur.t;
+  drawInfo(); drawRain(); drawPoint(); draw();
+}
+
+function setSrc(src, quiet) {
+  cur.src = src; $('bSim').ariaPressed = String(src==='sim'); $('bAi').ariaPressed = String(src==='ai');
+  $('srcbadge').textContent = src === 'sim' ? 'Showing: simulation' : 'Showing: AI surrogate (trained to copy the simulation)';
+  if (!quiet) draw();
+}
+
+function areaAt(a, t) { const N = META.nx*META.ny, o = t*N; let n=0; for (let i=0;i<N;i++) if (a[o+i] >= 8) n++; return n*0.0225; }
+
+function timeLabel(t) {
+  const s = cur.storm, mins = (t + 1) * 15;
+  if (s.start) { const d = new Date(s.start.replace(' ', 'T') + ':00+05:30'); d.setMinutes(d.getMinutes() + mins);
+    return d.toLocaleString('en-IN', {timeZone:'Asia/Kolkata', day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); }
+  return `+${Math.floor(mins/60)} h ${String(mins%60).padStart(2,'0')} min after start`;
+}
+
+function draw() {
+  const s = cur.storm, N = META.nx * META.ny, a = cur.data[cur.src] || cur.data.sim, o = cur.t * N;
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(base, 0, 0, cv.width, cv.height);
+  const img = ctx.createImageData(META.nx, META.ny), px = img.data;
+  const cols = BINS.map(b => hex2rgb(css(b[1])));
+  let wet = 0;
+  for (let i = 0; i < N; i++) { const m = a[o+i] / 50; const b = binOf(m); if (b < 0) continue; if (m >= 0.15) wet++;
+    const c = cols[b]; px[4*i]=c[0]; px[4*i+1]=c[1]; px[4*i+2]=c[2]; px[4*i+3]=b===0?150:230; }
+  const off = new OffscreenCanvas(META.nx, META.ny); off.getContext('2d').putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(off, 0, 0, cv.width, cv.height);
+  // study area box: lon 78.20-78.70, lat 17.20-17.65 (approximately the dashed box)
+  drawAOI();
+  // labels for suburbs
+  drawLabels();
+  if (cur.pt) { ctx.strokeStyle = css('--ai'); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cur.pt.c*2+1, cur.pt.r*2+1, 7, 0, 7); ctx.stroke(); }
+  $('tlabel').textContent = `${timeLabel(cur.t)} · ${(wet*0.0225).toFixed(1)} km² flooded`;
+  $('t').value = cur.t; drawRain(); drawPoint(); drawWorst();
+}
+
+function drawLabels() {
+  if (!META._labels) {   // greedy declutter: keep a suburb label only if its box does not overlap one already kept
+    ctx.font = '600 12px system-ui'; const kept = [], boxes = [];
+    for (const p of PLACES.filter(p => p.kind === 'suburb')) {
+      const w = ctx.measureText(p.name).width + 8, x = p.c*2 - w/2, y = p.r*2 - 16, b = [x, y, x + w, y + 16];
+      if (boxes.some(q => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1])) continue;
+      boxes.push(b); kept.push(p);
+    }
+    META._labels = kept;
+  }
+  ctx.font = '600 12px system-ui'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  for (const p of META._labels) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.strokeText(p.name, p.c*2, p.r*2 - 4);
+    ctx.fillStyle = '#333'; ctx.fillText(p.name, p.c*2, p.r*2 - 4); ctx.fillStyle = '#333'; ctx.fillRect(p.c*2 - 1.5, p.r*2 - 1.5, 3, 3); }
+}
+
+function drawAOI() {
+  if (!META._aoi) { // corners from places' lon/lat fit (linear in this small area)
+    const P = PLACES; const fit = (k, v) => { let n=P.length, sx=0,sy=0,sxx=0,sxy=0; for (const p of P){sx+=p[k];sy+=p[v];sxx+=p[k]*p[k];sxy+=p[k]*p[v];} const b=(n*sxy-sx*sy)/(n*sxx-sx*sx); return [b,(sy-b*sx)/n]; };
+    const fx = fit('lon','c'), fy = fit('lat','r'); META._aoi = [fx[0]*78.2+fx[1], fy[0]*17.65+fy[1], fx[0]*78.7+fx[1], fy[0]*17.2+fy[1]]; }
+  const [x0,y0,x1,y1] = META._aoi; ctx.setLineDash([6,4]); ctx.strokeStyle = 'rgba(25,25,25,.6)'; ctx.lineWidth = 1;
+  ctx.strokeRect(x0*2, y0*2, (x1-x0)*2, (y1-y0)*2); ctx.setLineDash([]);
+}
+
+function cellAt(e) { const r = cv.getBoundingClientRect(); const c = Math.floor((e.clientX - r.left) / r.width * META.nx), rr = Math.floor((e.clientY - r.top) / r.height * META.ny); return {c: Math.max(0,Math.min(META.nx-1,c)), r: Math.max(0,Math.min(META.ny-1,rr))}; }
+function nearestPlace(c, r) { let best=null, bd=1e9; for (const p of PLACES){ const d=(p.c-c)**2+(p.r-r)**2; if (d<bd){bd=d;best=p;} } return bd < 100 ? best : null; }
+
+function hover(e) {
+  const {c, r} = cellAt(e), N = META.nx*META.ny, i = r*META.nx + c;
+  const sim = cur.data.sim[cur.t*N+i]/50, ai = cur.data.ai ? cur.data.ai[cur.t*N+i]/50 : null;
+  const p = nearestPlace(c, r);
+  const tip = $('tip'); tip.style.display = 'block';
+  tip.innerHTML = `${p ? '<b>near ' + p.name + '</b><br>' : ''}Simulation: ${sim.toFixed(2)} m${ai!==null ? '<br>AI surrogate: ' + ai.toFixed(2) + ' m' : ''}`;
+  const wr = cv.parentElement.getBoundingClientRect();
+  tip.style.left = (e.clientX - wr.left + 14) + 'px'; tip.style.top = (e.clientY - wr.top + 10) + 'px';
+}
+
+function drawInfo() {
+  const s = cur.storm, sc = s.ai_scores;
+  const rows = [['Kind', {real:'Real storm (gauge totals)', design:'Design storm', design_cell:'Moving storm cell', variant:'Variant of a storm'}[s.cls] || s.cls],
+    ['AI has seen it?', s.split === 'test' ? 'No — held-out test storm' : s.split === 'val' ? 'No — validation storm' : 'Yes — training storm'],
+    ['Rain, area average', s.rain_total_mm.toFixed(0) + ' mm'], ['Rain, wettest cell', s.rain_max_cell_mm.toFixed(0) + ' mm'],
+    ['Ground wetness', {I:'dry (AMC I)', II:'normal (AMC II)', III:'wet (AMC III)'}[s.amc]], ['Drains', {low:'half capacity (assumed)', mid:'assumed capacity', high:'1.5× capacity (assumed)'}[s.drain]]];
+  if (sc) rows.push(['AI vs simulation', `CSI ${(+sc.csi).toFixed(2)} · false alarms ${(100*sc.far).toFixed(0)}% · peak area ${sc.peak_area_err_pct>0?'+':''}${(+sc.peak_area_err_pct).toFixed(0)}%`]);
+  $('info').innerHTML = rows.map(r => `<div>${r[0]}</div><div>${r[1]}</div>`).join('');
+}
+
+function svgEl(svg, w, h) { svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.innerHTML = ''; }
+function drawRain() {
+  const svg = $('rainChart'), W = 420, H = 120, s = cur.storm, ml = 34, mb = 18, mt = 6;
+  svgEl(svg, W, H); const max = Math.max(1, ...s.rain_mm), n = s.T, bw = (W - ml - 6) / n;
+  let g = `<line x1="${ml}" x2="${W-4}" y1="${H-mb}" y2="${H-mb}" stroke="${css('--axis')}"/>`;
+  for (const v of [0, max/2, max]) { const y = H - mb - (H-mb-mt)*v/max; g += `<line x1="${ml}" x2="${W-4}" y1="${y}" y2="${y}" stroke="${css('--grid')}" stroke-width=".5"/><text x="${ml-4}" y="${y+3}" text-anchor="end">${v.toFixed(v<10?1:0)}</text>`; }
+  s.rain_mm.forEach((v, i) => { if (v <= 0) return; const h = (H-mb-mt)*v/max; g += `<rect x="${ml+i*bw}" y="${H-mb-h}" width="${Math.max(bw-0.5,0.6)}" height="${h}" fill="${css('--rain')}"><title>${timeLabel(i)}: ${v.toFixed(1)} mm</title></rect>`; });
+  const x = ml + (cur.t + 0.5) * bw; g += `<line x1="${x}" x2="${x}" y1="${mt}" y2="${H-mb}" stroke="${css('--ink')}" stroke-width="1"/>`;
+  g += `<text x="${ml}" y="${H-4}">start</text><text x="${W-4}" y="${H-4}" text-anchor="end">${(n/4).toFixed(0)} h</text>`;
+  svg.innerHTML = g;
+}
+
+function drawPoint() {
+  const svg = $('ptChart'), W = 420, H = 150, ml = 34, mb = 18, mt = 8; svgEl(svg, W, H);
+  if (!cur.pt) { svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Click the map to pick a point</text>`; return; }
+  const s = cur.storm, N = META.nx*META.ny, i = cur.pt.r*META.nx + cur.pt.c, n = s.T;
+  const ser = ['sim', 'ai'].filter(k => cur.data[k]).map(k => [k, Array.from({length:n}, (_, t) => cur.data[k][t*N+i]/50)]);
+  const max = Math.max(0.3, ...ser.flatMap(x => x[1])) * 1.1;
+  const X = t => ml + (W-ml-6) * t / (n-1), Y = v => H - mb - (H-mb-mt) * v / max;
+  let g = `<line x1="${ml}" x2="${W-4}" y1="${H-mb}" y2="${H-mb}" stroke="${css('--axis')}"/>`;
+  for (const v of [0, max/2, max]) g += `<line x1="${ml}" x2="${W-4}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--grid')}" stroke-width=".5"/><text x="${ml-4}" y="${Y(v)+3}" text-anchor="end">${v.toFixed(2)}</text>`;
+  g += `<line x1="${ml}" x2="${W-4}" y1="${Y(0.15)}" y2="${Y(0.15)}" stroke="${css('--crit')}" stroke-dasharray="4 3" stroke-width="1"/>`;
+  for (const [k, v] of ser) g += `<polyline fill="none" stroke="${css(k==='sim'?'--sim':'--ai')}" stroke-width="2" points="${v.map((y,t)=>`${X(t).toFixed(1)},${Y(y).toFixed(1)}`).join(' ')}"/>`;
+  g += `<line x1="${X(cur.t)}" x2="${X(cur.t)}" y1="${mt}" y2="${H-mb}" stroke="${css('--ink')}"/>`;
+  g += `<text x="${ml}" y="${H-4}">start</text><text x="${W-4}" y="${H-4}" text-anchor="end">${(n/4).toFixed(0)} h</text><text x="${ml+2}" y="${mt+8}">m</text>`;
+  g += `<rect x="${ml}" y="${mt}" width="${W-ml-6}" height="${H-mb-mt}" fill="transparent" id="ptHit"/>`;
+  svg.innerHTML = g;
+  const p = nearestPlace(cur.pt.c, cur.pt.r);
+  $('ptTitle').textContent = `Depth at a point${p ? ' near ' + p.name : ''} (m)`;
+  svg.querySelector('#ptHit').onmousemove = e => { const r = svg.getBoundingClientRect(); const t = Math.round(((e.clientX - r.left) / r.width * W - ml) / (W-ml-6) * (n-1));
+    if (t < 0 || t >= n) return; svg.querySelector('#ptHit').innerHTML = ''; const tt = document.createElementNS('http://www.w3.org/2000/svg','title');
+    tt.textContent = `${timeLabel(t)}\n` + ser.map(([k,v]) => `${k==='sim'?'Simulation':'AI surrogate'}: ${v[t].toFixed(2)} m`).join('\n'); svg.querySelector('#ptHit').appendChild(tt); };
+}
+
+function drawWorst() {
+  const N = META.nx*META.ny, a = cur.worstMode === 'peak' ? cur.data[(cur.data[cur.src] ? cur.src : 'sim') + '_peak'] : cur.data[cur.src] || cur.data.sim;
+  const o = cur.worstMode === 'peak' ? 0 : cur.t * N, res = [];
+  for (const p of PLACES) { let m = 0; for (let dr=-2; dr<=2; dr++) for (let dc=-2; dc<=2; dc++) { if (dr*dr+dc*dc > 5) continue; const r=p.r+dr, c=p.c+dc; if (r<0||c<0||r>=META.ny||c>=META.nx) continue; const k = r*META.nx + c; if (NALA[k]) continue; const v = a[o + k]; if (v > m) m = v; } if (m >= 8) res.push([p, m/50]); }
+  res.sort((x, y) => y[1] - x[1]);
+  $('worstMode').textContent = cur.worstMode === 'peak' ? '(deepest at any time)' : `(at ${timeLabel(cur.t)})`;
+  $('worst').innerHTML = res.slice(0, 10).map(([p, v]) => `<li data-c="${p.c}" data-r="${p.r}"><span>${p.name}</span><span class="v">${v.toFixed(2)} m</span></li>`).join('') || '<li><span>No place with 0.15 m or more</span></li>';
+  for (const li of $('worst').querySelectorAll('li[data-c]')) li.onclick = () => { cur.pt = {c:+li.dataset.c, r:+li.dataset.r}; drawPoint(); draw(); };
+}
+
+let timer = null;
+function togglePlay() {
+  cur.playing = !cur.playing; $('play').textContent = cur.playing ? '❚❚ Pause' : '▶ Play';
+  if (cur.playing) { if (cur.t >= cur.storm.T - 1) cur.t = 0; timer = setInterval(() => { cur.t++; if (cur.t >= cur.storm.T) { cur.t = cur.storm.T - 1; togglePlay(); return; } draw(); }, 90); }
+  else clearInterval(timer);
+}
+init().catch(e => { document.body.insertAdjacentHTML('afterbegin', `<p style="color:#dc3c3d;padding:20px">Could not load data: ${e.message}. Run scripts/export_demo.py and serve this folder with "python3 -m http.server -d demo 8000".</p>`); });
+</script>
+</body>
+</html>
