@@ -209,6 +209,75 @@ def add_cells(n=14, seed=11):
     return new
 
 
+def add_more(seed=23, n_design=24, n_cells=24, n_shift=16):
+    """v4 training storms (all split=train, none derived from val/test storms):
+    - n_design non-uniform design storms: T 2-100 y (log-interpolated Gumbel P24), durations avoiding the 3 h and 24 h
+      test storms, random peak position, smooth random spatial pattern (+-30 %, ~7 km), random AMC and drains;
+    - n_cells moving cells (a third of them two cells at once), rejected if close to a test cell;
+    - n_shift real training storms shifted 2-10 km and scaled 0.7-1.4 (parent = a training real storm)."""
+    from scipy import ndimage
+    s = L.static(); nyc, nxc = s.sizes["y"] // R.COARSE, s.sizes["x"] // R.COARSE
+    df = pd.read_csv(CSV); rng = np.random.default_rng(seed)
+    p24 = {int(k): v for k, v in json.load(open(os.path.join(L.ROOT, "data", "hyderabad", "design_p24.json")))["p24_mm"].items()}
+    lT, lP = np.log(sorted(p24)), [p24[k] for k in sorted(p24)]
+    test_cells = [(120, 20, 60, 5, 4), (64, 9, 72, 5.4, 3), (50, 9, 105, 8.1, 5)]
+    rows, rains = [], {}
+
+    def field():
+        f = ndimage.gaussian_filter(rng.standard_normal((nyc, nxc)), 3, mode="reflect")
+        f = np.exp(0.3 * f / f.std()); return f / f.mean()
+
+    def row(sid, cls, rr, note, parent="", amc="II", p5="", drain="mid", scale=1.0):
+        dm = rr.mean((1, 2))
+        rows.append(dict(id=sid, cls=cls, split="train", parent=parent, start="", rain_steps=rr.shape[0], t_out=rr.shape[0] + TAIL,
+                         rain_mean_mm=round(float(dm.sum()), 1), rain_max_cell_mm=round(float(rr.sum(0).max()), 1),
+                         peak_15min_mean_mm=round(float(dm.max()), 2), amc=amc, antecedent_5d_mm=p5, drain=drain, scale=scale, note=note))
+        rains[sid] = rr.astype("float32")
+
+    for k in range(n_design):
+        T = float(np.exp(rng.uniform(np.log(2), np.log(100)))); P = float(np.interp(np.log(T), lT, lP))
+        dur = float(rng.choice([1.5, 2, 4, 5, 8, 12, 18])); n = int(dur * 4)
+        b = alt_block(P, dur); pk = int(rng.uniform(0.15, 0.85) * (n - 1)); b = np.roll(b, pk - int(round(0.4 * (n - 1))))
+        amc = str(rng.choice(["I", "II", "III"], p=[0.2, 0.55, 0.25])); drain = str(rng.choice(["low", "mid", "high"], p=[0.3, 0.5, 0.2]))
+        row(f"rdesign_{k+1}", "design", b[:, None, None] * field()[None], f"T={T:.0f} y, {dur} h, peak at {pk/(n-1):.0%}, non-uniform +-30 %, AMC {amc}, drains {drain}",
+            amc=amc, drain=drain)
+
+    k = 0
+    while k < n_cells:
+        two = k % 3 == 2; parts = []; desc = []
+        for _ in range(2 if two else 1):
+            pk, sp, hd = float(rng.uniform(40, 150)), float(rng.uniform(6, 40)), float(rng.uniform(0, 360))
+            sg, hrs, lat = float(rng.uniform(3, 10)), int(rng.choice([2, 3, 4, 5, 6])), float(rng.uniform(-15, 15))
+            parts.append((pk, sp, hd, sg, hrs, lat)); desc.append(f"{pk:.0f} mm/h {sp:.0f} km/h {hd:.0f} deg s{sg:.1f} {hrs} h {lat:+.0f} km")
+        if not two and any(abs(parts[0][0] - c[0]) < 0.2 * c[0] and abs(parts[0][1] - c[1]) < 0.3 * c[1] and
+                           min(abs(parts[0][2] - c[2]), 360 - abs(parts[0][2] - c[2])) < 40 and abs(parts[0][3] - c[3]) < 0.3 * c[3]
+                           and parts[0][4] == c[4] for c in test_cells):
+            continue
+        H = max(p[4] for p in parts) * 4
+        rr = np.zeros((H, nyc, nxc), "float32")
+        for (pk, sp, hd, sg, hrs, lat) in parts:
+            c = moving_cell(s, pk, sp, hd, sg, hrs, start_offset_km=-sp * hrs / 2, lateral_km=lat); rr[:c.shape[0]] += c
+        k += 1
+        amc = str(rng.choice(["I", "II", "III"], p=[0.2, 0.55, 0.25]))
+        row(f"rcell_{k}", "design_cell", rr, "moving cell(s): " + " + ".join(desc) + f", AMC {amc}", amc=amc)
+
+    reals = df[(df.cls == "real") & (df.split == "train")].id.tolist()
+    for k in range(n_shift):
+        pid = reals[k % len(reals)]; pr = df.set_index("id").loc[pid]
+        rc = np.load(os.path.join(RUNS, pid, "rain_coarse.npy"))
+        dy, dx = rng.integers(-4, 5, 2); sc = float(rng.uniform(0.7, 1.4))
+        rr = np.clip(ndimage.shift(rc, (0, dy, dx), order=1, mode="nearest"), 0, None) * sc
+        row(f"{pid}_s{k+1}", "variant", rr, f"rain shifted ({dy * 2.4:+.1f}, {dx * 2.4:+.1f}) km, scaled x{sc:.2f}", parent=pid,
+            amc=pr.amc, p5=pr.antecedent_5d_mm, drain=pr.drain, scale=round(sc, 2))
+
+    new = pd.DataFrame(rows)
+    assert not set(new.id) & set(df.id)
+    for sid, rr in rains.items():
+        d = os.path.join(RUNS, sid); os.makedirs(d, exist_ok=True); np.save(os.path.join(d, "rain_coarse.npy"), rr)
+    pd.concat([df, new], ignore_index=True).to_csv(CSV, index=False)
+    return new
+
+
 def run_one(sid):
     d = os.path.join(RUNS, sid)
     if os.path.exists(os.path.join(d, "result.txt")):
@@ -230,9 +299,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", action="store_true")
     ap.add_argument("--add-cells", type=int, default=0)
+    ap.add_argument("--add-more", action="store_true")
     ap.add_argument("--dry", type=int, default=0)
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
+    if a.add_more:
+        print(add_more()[["id", "rain_mean_mm", "rain_max_cell_mm", "note"]].to_string())
     if a.add_cells:
         print(add_cells(a.add_cells)[["id", "split", "rain_mean_mm", "rain_max_cell_mm", "note"]].to_string())
     if a.plan or not os.path.exists(CSV):

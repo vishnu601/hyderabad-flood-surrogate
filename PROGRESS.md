@@ -118,3 +118,23 @@ Retrained (same settings, 12,000 steps). Test, 8 held-out storms, scored against
 
 Moving cells (CSI / peak area): cell_2 0.68 / −11 % (was 0.57 / −11 %); cell_12 0.75 / −13 %; cell_18 0.78 / +2 %. Other storms unchanged within ±0.01 CSI. Mean CSI is slightly lower than the 6-storm 0.863 because the test set now holds 3 cells, the hardest kind — not comparable one-to-one. Cells remain the weakest class and are below the 0.80 target.
 AI on the Oct 2020 places test: unchanged, 10 / 15 (67 %) vs random 95th percentile 67 % → FAIL. Demo now also offers cell_18 (held-out test).
+
+## v4 surrogate: twice the training storms (18 Dec 2026)
+**Diagnosis first** (`scripts/diagnose_surrogate.py`): v3 scored CSI 0.94 on training storms but 0.85 on test storms. It was not undertrained; it had seen too few storms (51) to generalise. 64 % of wrong cells occurred while rain was falling; slight under-prediction (−3 cm) on test storms.
+**Fix: more varied training storms** (`make_storms.py --add-more`, seed 23), all split = train, none derived from a val or test storm:
+- 24 design storms with non-uniform rain (smooth ±30 % pattern, ~7 km), return period 2–100 y, durations 1.5–18 h (3 h and 24 h left out because the test design storms use them), peak anywhere from 15 % to 85 % of the storm, random AMC I/II/III and drains low/mid/high;
+- 24 moving cells, a third of them two cells at once; cells close to a test cell were rejected;
+- 16 training real storms with the rain shifted 2–10 km and scaled ×0.7–1.4.
+All 128 storms pass the mass check. 115 train, 5 val, 8 test (unchanged). Trained 20,000 steps (was 12,000) because there is twice the data; 44 min. Model unchanged. Two things changed together (data and steps), so the gain is not split between them.
+
+Test, same 8 held-out storms, scored against the SIMULATOR (v3 files in `runs/model_v3/`):
+
+| Method | CSI | POD | FAR | Wet RMSE (m) | Peak-area error | Max-depth CSI |
+|---|---|---|---|---|---|---|
+| **Surrogate v4** | **0.890** | 0.932 | 0.049 | 0.143 | −1.6 % | 0.877 |
+| Surrogate v3 | 0.852 | 0.905 | 0.068 | 0.188 | −4.3 % | 0.837 |
+| Nearest training storm | 0.501 | 0.563 | 0.315 | 0.585 | −18.3 % | 0.503 |
+| Always dry | 0.000 | 0.000 | – | 1.004 | −100 % | 0.000 |
+
+Per storm CSI v3 → v4: Oct 2020 13–14 0.91 → 0.92; Oct 2020 17–18 0.89 → 0.91; Oct 2020 low drains 0.90 → 0.92; T10 24 h 0.95 → 0.96; T25 3 h 0.95 → 0.95; cell_2 0.68 → 0.76; cell_12 0.75 → 0.82; cell_18 0.78 → 0.88. Every test storm improved or held. Meets the long-term targets (CSI 0.80, peak area ±15 %) **against the simulator** on 7 of 8 storms; cell_2 (0.76) is the one below.
+Validation CSI 0.83 → 0.88. Oct 2020 real-places test for the AI: still 10 / 15 (67 %) = random 95th percentile → FAIL. Better copying of the simulator cannot fix the simulator's own misses.

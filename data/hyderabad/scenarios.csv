@@ -1,65 +1,129 @@
 id,cls,split,parent,start,rain_steps,t_out,rain_mean_mm,rain_max_cell_mm,peak_15min_mean_mm,amc,antecedent_5d_mm,drain,scale,note,peak_flooded_km2_v1,peak_step_v1,max_depth_m_v1,mass_error_pct_v1,left_grid_pct_v1,runoff_pct_v1,peak_flooded_km2,peak_step,max_depth_m,mass_error_pct,left_grid_pct,runoff_pct
-real_20190925,real,train,,2019-09-23 08:00,192,240,61.2,138.8,1.31,I,32.3,mid,1.0," gauge-day area means [13.9, 47.3]",9.5,199.0,5.44,0.0,1.0,25.4,45.4,193,5.76,0.0,1.6,25.4
-real_20200917,real,train,,2020-09-15 08:00,192,240,51.6,140.0,2.33,III,78.1,mid,1.0," gauge-day area means [4.7, 46.9]",47.0,164.0,7.36,0.0,6.9,66.5,90.2,150,7.97,0.0,12.7,66.5
-real_20200926,real,train,,2020-09-24 08:00,192,240,58.3,111.8,2.02,I,33.3,mid,1.0," gauge-day area means [0.0, 58.3]",13.5,225.0,3.3,0.0,0.5,21.4,39.8,232,3.4,0.0,0.7,21.4
-real_20201014,real,test,,2020-10-12 08:00,192,240,196.2,291.9,4.53,II,39.6,mid,1.0," gauge-day area means [30.7, 165.5]",182.4,149.0,9.27,0.0,24.2,76.3,265.5,148,10.14,0.0,50.7,76.3
-real_20201018,real,test,,2020-10-16 08:00,192,240,70.2,163.9,3.41,III,232.3,mid,1.0," gauge-day area means [0.0, 70.2]",72.9,147.0,7.57,0.0,8.9,73.9,127.5,145,8.1,0.0,26.2,73.9
-real_20210715,real,train,,2021-07-13 08:00,192,240,102.8,192.4,3.01,I,35.6,mid,1.0," gauge-day area means [26.6, 76.2]",48.9,186.0,7.2,0.0,2.3,38.4,106.1,183,7.87,0.0,8.9,38.4
-real_20210928,real,train,,2021-09-26 08:00,192,240,59.0,81.4,1.26,II,50.5,mid,1.0," gauge-day area means [4.2, 54.9]",36.1,192.0,3.1,0.0,1.5,45.6,81.3,179,5.3,0.0,4.0,45.6
-real_20220723,real,train,,2022-07-21 08:00,192,240,87.4,198.0,3.1,I,19.6,mid,1.0," gauge-day area means [2.1, 85.4]",36.6,191.0,5.64,0.0,3.0,32.7,82.9,186,6.08,0.0,4.9,32.7
-real_20220726,real,train,,2022-07-24 08:00,192,240,42.0,90.3,4.22,III,85.2,mid,1.0," gauge-day area means [4.9, 37.1]",38.5,201.0,2.91,0.0,4.6,61.1,72.5,195,4.85,0.0,9.7,61.1
-real_20230501,real,train,,2023-04-29 08:00,192,240,36.6,79.5,1.95,III,63.5,mid,1.0," gauge-day area means [0.2, 36.4]",27.1,232.0,2.64,0.0,1.7,57.4,65.7,167,4.98,0.0,5.3,57.4
-real_20230721,real,train,,2023-07-19 08:00,192,240,110.1,169.9,2.52,II,39.5,mid,1.0," gauge-day area means [36.8, 73.3]",88.4,166.0,8.1,0.0,8.6,63.8,171.5,164,8.57,0.0,26.4,63.8
-real_20230725,real,train,,2023-07-23 08:00,192,240,50.8,66.8,1.08,III,150.6,mid,1.0," gauge-day area means [1.8, 49.0]",45.0,198.0,3.52,0.0,2.5,65.1,96.5,193,7.31,0.0,6.3,65.1
-real_20230905,real,train,,2023-09-03 08:00,192,240,74.8,127.0,1.67,I,18.6,mid,1.0," gauge-day area means [3.7, 71.1]",21.2,232.0,2.21,0.0,0.9,28.4,64.4,199,4.89,0.0,1.1,28.4
-real_20240508,real,val,,2024-05-06 08:00,192,240,39.3,98.3,1.56,I,0.0,mid,1.0," gauge-day area means [0.7, 38.6]",2.9,237.0,1.86,0.0,0.5,15.6,19.2,228,3.5,0.0,0.5,15.6
-real_20240820,real,train,,2024-08-18 08:00,192,240,58.5,110.9,3.72,II,46.1,mid,1.0," gauge-day area means [5.8, 52.7]",30.5,231.0,2.72,0.0,0.9,47.0,79.3,197,6.78,0.0,3.5,47.0
-real_20240901,real,train,,2024-08-30 08:00,192,240,73.8,116.0,2.74,I,7.6,mid,1.0," gauge-day area means [7.9, 66.0]",26.2,235.0,2.81,0.0,1.0,26.7,62.5,196,3.38,0.0,1.3,26.7
-real_20250404,real,train,,2025-04-02 08:00,192,240,34.3,76.0,2.96,I,0.0,mid,1.0," gauge-day area means [0.0, 34.3]",0.2,226.0,0.33,0.0,0.5,13.2,14.3,211,3.36,0.0,0.5,13.2
-real_20250719,real,train,,2025-07-17 08:00,192,240,60.7,120.9,3.17,I,1.0,mid,1.0," gauge-day area means [20.6, 40.1]",15.5,237.0,3.24,0.0,0.5,23.9,42.7,209,3.62,0.0,0.6,23.9
-real_20250808,real,val,,2025-08-06 08:00,192,240,59.7,109.6,2.58,II,49.0,mid,1.0," gauge-day area means [0.3, 59.4]",38.8,173.0,3.13,0.0,1.4,47.0,89.4,167,7.29,0.0,3.7,47.0
-real_20250918,real,train,,2025-09-16 08:00,192,240,37.7,131.0,2.58,III,70.2,mid,1.0," gauge-day area means [0.9, 36.9]",27.4,176.0,2.53,0.0,3.4,62.6,71.4,172,6.22,0.0,6.0,62.6
-design_T2_1h,design,train,,,4,52,29.1,29.1,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 1 h total 29 mm, uniform",7.7,48.0,1.18,0.0,0.8,24.7,26.1,47,2.36,0.0,0.9,24.7
-design_T2_3h,design,train,,,12,60,41.9,41.9,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 3 h total 42 mm, uniform",23.0,53.0,2.2,0.0,1.0,35.3,50.8,28,3.16,0.0,1.2,35.3
-design_T2_6h,design,val,,,24,72,52.8,52.8,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 6 h total 53 mm, uniform",36.6,31.0,2.53,0.0,1.4,42.3,76.2,26,3.35,0.0,1.9,42.3
-design_T2_24h,design,train,,,96,144,83.9,83.9,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 24 h total 84 mm, uniform",63.8,90.0,7.4,0.0,3.8,55.9,114.3,72,7.87,0.0,11.2,55.9
-design_T10_1h,design,train,,,4,52,49.7,49.7,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 1 h total 50 mm, uniform",44.1,13.0,2.54,0.0,1.4,40.5,74.2,13,3.26,0.0,1.6,40.5
-design_T10_3h,design,train,,,12,60,71.7,71.7,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 3 h total 72 mm, uniform",96.2,13.0,4.94,0.0,3.0,51.5,140.4,13,7.25,0.0,4.6,51.5
-design_T10_6h,design,train,,,24,72,90.4,90.4,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 6 h total 90 mm, uniform",120.1,18.0,8.01,0.0,5.7,58.0,170.4,20,8.44,0.0,9.8,58.0
-design_T10_24h,design,test,,,96,144,143.5,143.5,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 24 h total 143 mm, uniform",170.2,42.0,8.97,0.0,17.7,69.6,227.4,43,9.39,0.0,36.3,69.6
-design_T25_1h,design,train,,,4,52,60.2,60.2,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 1 h total 60 mm, uniform",77.7,8.0,3.4,0.0,2.0,46.2,108.7,8,3.6,0.0,2.5,46.2
-design_T25_3h,design,test,,,12,60,86.8,86.8,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 3 h total 87 mm, uniform",140.6,11.0,7.97,0.0,5.3,56.9,183.6,11,8.33,0.0,8.0,56.9
-design_T25_6h,design,train,,,24,72,109.3,109.3,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 6 h total 109 mm, uniform",165.4,15.0,8.76,0.0,9.6,63.1,210.7,17,9.08,0.0,17.8,63.1
-design_T25_24h,design,train,,,96,144,173.5,173.5,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 24 h total 174 mm, uniform",228.3,41.0,9.55,0.0,24.1,73.8,283.5,41,9.97,0.0,44.3,73.8
-design_T100_1h,design,train,,,4,52,75.5,75.5,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 1 h total 76 mm, uniform",130.7,5.0,5.49,0.0,3.7,52.9,161.7,6,7.73,0.0,5.1,52.9
-design_T100_3h,design,train,,,12,60,108.9,108.9,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 3 h total 109 mm, uniform",201.6,9.0,8.89,0.0,10.1,63.0,240.1,11,9.14,0.0,16.0,63.0
-design_T100_6h,design,train,,,24,72,137.3,137.3,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 6 h total 137 mm, uniform",236.0,12.0,9.5,0.0,17.3,68.6,272.4,13,9.78,0.0,29.0,68.6
-design_T100_24h,design,train,,,96,144,217.9,217.9,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 24 h total 218 mm, uniform",310.1,40.0,10.38,0.0,32.0,78.1,364.7,39,11.87,0.0,53.3,78.1
-cell_1,design_cell,train,,,16,64,13.7,47.6,1.56,II,,mid,1.0,"moving cell: peak 80 mm/h, 25 km/h towards 90 deg, sigma 6 km, 4 h",3.9,44.0,1.97,0.0,1.4,33.1,16.7,33,3.19,0.0,1.5,33.1
-cell_2,design_cell,test,,,16,64,20.1,75.2,1.62,II,,mid,1.0,"moving cell: peak 120 mm/h, 20 km/h towards 60 deg, sigma 5 km, 4 h",16.1,16.0,2.86,0.0,1.5,42.5,30.8,16,3.43,0.0,1.6,42.5
-cell_3,design_cell,train,,,16,64,16.9,40.1,2.07,II,,mid,1.0,"moving cell: peak 60 mm/h, 30 km/h towards 135 deg, sigma 8 km, 4 h",2.7,53.0,1.03,0.0,1.1,27.0,16.7,39,2.35,0.0,1.2,27.0
-cell_4,design_cell,val,,,16,64,29.0,99.6,1.94,II,,mid,1.0,"moving cell: peak 100 mm/h, 15 km/h towards 45 deg, sigma 6 km, 4 h",28.7,17.0,5.6,0.0,0.7,49.1,47.8,20,7.32,0.0,0.7,49.1
-real_20190925_x1.5,variant,train,real_20190925,2019-09-23 08:00,192,240,91.8,208.1,1.97,I,32.3,mid,1.5,scaled x1.5,27.9,198.0,6.03,0.0,2.6,36.3,83.4,191,6.3,0.0,9.0,36.3
-real_20200917_x1.5,variant,train,real_20200917,2020-09-15 08:00,192,240,77.4,210.0,3.5,III,78.1,mid,1.5,scaled x1.5,88.1,148.0,8.54,0.0,13.8,75.1,148.2,148,9.04,0.0,29.9,75.1
-real_20200926_x1.5,variant,train,real_20200926,2020-09-24 08:00,192,240,87.5,167.7,3.04,I,33.3,mid,1.5,scaled x1.5,34.3,208.0,7.3,0.0,0.8,32.5,78.6,191,7.76,0.0,2.1,32.5
-real_20210715_x1.5,variant,train,real_20210715,2021-07-13 08:00,192,240,154.3,288.6,4.51,I,35.6,mid,1.5,scaled x1.5,97.3,183.0,8.34,0.0,7.8,50.1,164.9,182,8.73,0.0,23.4,50.1
-real_20210928_wet,variant,train,real_20210928,2021-09-26 08:00,192,240,59.0,81.4,1.26,III,50.5,mid,1.0,wet ground (AMC III),56.7,180.0,5.79,0.0,3.5,68.3,111.8,176,7.61,0.0,12.3,68.3
-real_20220723_wet,variant,train,real_20220723,2022-07-21 08:00,192,240,87.4,198.0,3.1,III,19.6,mid,1.0,wet ground (AMC III),89.6,182.0,7.53,0.0,15.0,77.0,161.0,181,8.09,0.0,27.3,77.0
-design_T10_3h_wet,variant,train,design_T10_3h,,12,60,71.7,71.7,31.34,III,,mid,1.0,wet ground,150.1,10.0,8.06,0.0,8.2,72.7,193.8,11,8.43,0.0,11.7,72.7
-design_T25_6h_lowdrain,variant,train,design_T25_6h,,24,72,109.3,109.3,37.89,II,,low,1.0,drains at half capacity,183.3,15.0,8.87,0.0,11.0,63.1,209.5,17,9.07,0.0,17.2,63.1
-design_T100_1h_highdrain,variant,train,design_T100_1h,,4,52,75.5,75.5,47.58,II,,high,1.0,drains at 1.5x capacity,121.5,6.0,5.4,0.0,3.4,52.9,163.0,6,7.76,0.0,5.1,52.9
-real_20201014_lowdrain,variant,test,real_20201014,2020-10-12 08:00,192,240,196.2,291.9,4.53,II,39.6,low,1.0,Oct 2020 with drains at half capacity,219.8,148.0,9.41,0.0,29.1,76.3,270.8,148,10.16,0.0,50.0,76.3
-cell_5,design_cell,train,,,16,64,2.6,18.2,0.3,II,,mid,1.0,"moving cell: peak 54 mm/h, 24 km/h towards 217 deg, sigma 3.2 km, 4 h, track +13 km off centre",,,,,,,0.1,50,0.47,0.0,6.8,8.1
-cell_6,design_cell,train,,,12,60,16.3,71.0,1.39,II,,mid,1.0,"moving cell: peak 48 mm/h, 12 km/h towards 341 deg, sigma 7.4 km, 3 h, track -4 km off centre",,,,,,,21.4,15,3.44,0.0,1.1,36.9
-cell_7,design_cell,train,,,16,64,6.3,32.9,0.82,II,,mid,1.0,"moving cell: peak 96 mm/h, 29 km/h towards 99 deg, sigma 4.0 km, 4 h, track +5 km off centre",,,,,,,6.3,41,1.56,0.0,2.8,24.2
-cell_8,design_cell,train,,,20,68,31.1,69.8,4.85,II,,mid,1.0,"moving cell: peak 96 mm/h, 34 km/h towards 198 deg, sigma 9.9 km, 5 h, track -9 km off centre",,,,,,,47.6,19,4.77,0.0,0.9,40.1
-cell_9,design_cell,train,,,20,68,27.0,76.9,2.77,II,,mid,1.0,"moving cell: peak 101 mm/h, 23 km/h towards 127 deg, sigma 7.1 km, 5 h, track +9 km off centre",,,,,,,42.0,20,4.81,0.0,2.1,43.5
-cell_10,design_cell,train,,,12,60,21.2,138.3,1.78,II,,mid,1.0,"moving cell: peak 135 mm/h, 12 km/h towards 168 deg, sigma 4.9 km, 3 h, track -13 km off centre",,,,,,,42.8,13,4.98,0.0,5.1,52.1
-cell_11,design_cell,train,,,12,60,40.0,123.1,4.38,II,,mid,1.0,"moving cell: peak 139 mm/h, 22 km/h towards 53 deg, sigma 7.7 km, 3 h, track +12 km off centre",,,,,,,83.3,11,7.32,0.0,8.6,54.8
-cell_12,design_cell,test,,,12,60,12.2,94.6,1.01,II,,mid,1.0,"moving cell: peak 64 mm/h, 9 km/h towards 72 deg, sigma 5.4 km, 3 h, track -1 km off centre",,,,,,,21.4,15,3.64,0.0,1.4,46.5
-cell_13,design_cell,train,,,12,60,4.7,38.1,0.73,II,,mid,1.0,"moving cell: peak 140 mm/h, 30 km/h towards 122 deg, sigma 3.1 km, 3 h, track +15 km off centre",,,,,,,2.7,56,0.96,0.0,3.8,20.2
-cell_14,design_cell,train,,,12,60,3.8,25.2,0.51,II,,mid,1.0,"moving cell: peak 91 mm/h, 30 km/h towards 20 deg, sigma 3.2 km, 3 h, track +10 km off centre",,,,,,,1.8,58,0.97,0.0,4.6,13.5
-cell_15,design_cell,train,,,20,68,9.0,53.2,0.74,II,,mid,1.0,"moving cell: peak 105 mm/h, 18 km/h towards 114 deg, sigma 3.6 km, 5 h, track -14 km off centre",,,,,,,7.2,26,1.8,0.0,2.9,26.6
-cell_16,design_cell,val,,,12,60,43.8,118.3,4.71,II,,mid,1.0,"moving cell: peak 132 mm/h, 23 km/h towards 46 deg, sigma 8.2 km, 3 h, track -9 km off centre",,,,,,,75.6,12,7.72,0.0,1.1,52.7
-cell_17,design_cell,train,,,16,64,2.2,14.1,0.26,II,,mid,1.0,"moving cell: peak 47 mm/h, 27 km/h towards 322 deg, sigma 3.2 km, 4 h, track -9 km off centre",,,,,,,0.0,45,0.15,0.0,7.8,5.0
-cell_18,design_cell,test,,,20,68,33.9,117.3,1.77,II,,mid,1.0,"moving cell: peak 50 mm/h, 9 km/h towards 105 deg, sigma 8.1 km, 5 h, track -0 km off centre",,,,,,,59.0,22,5.69,0.0,0.5,50.7
+real_20190925,real,train,,2019-09-23 08:00,192,240,61.2,138.8,1.31,I,32.3,mid,1.0," gauge-day area means [13.9, 47.3]",9.5,199.0,5.44,0.0,1.0,25.4,45.4,193.0,5.76,0.0,1.6,25.4
+real_20200917,real,train,,2020-09-15 08:00,192,240,51.6,140.0,2.33,III,78.1,mid,1.0," gauge-day area means [4.7, 46.9]",47.0,164.0,7.36,0.0,6.9,66.5,90.2,150.0,7.97,0.0,12.7,66.5
+real_20200926,real,train,,2020-09-24 08:00,192,240,58.3,111.8,2.02,I,33.3,mid,1.0," gauge-day area means [0.0, 58.3]",13.5,225.0,3.3,0.0,0.5,21.4,39.8,232.0,3.4,0.0,0.7,21.4
+real_20201014,real,test,,2020-10-12 08:00,192,240,196.2,291.9,4.53,II,39.6,mid,1.0," gauge-day area means [30.7, 165.5]",182.4,149.0,9.27,0.0,24.2,76.3,265.5,148.0,10.14,0.0,50.7,76.3
+real_20201018,real,test,,2020-10-16 08:00,192,240,70.2,163.9,3.41,III,232.3,mid,1.0," gauge-day area means [0.0, 70.2]",72.9,147.0,7.57,0.0,8.9,73.9,127.5,145.0,8.1,0.0,26.2,73.9
+real_20210715,real,train,,2021-07-13 08:00,192,240,102.8,192.4,3.01,I,35.6,mid,1.0," gauge-day area means [26.6, 76.2]",48.9,186.0,7.2,0.0,2.3,38.4,106.1,183.0,7.87,0.0,8.9,38.4
+real_20210928,real,train,,2021-09-26 08:00,192,240,59.0,81.4,1.26,II,50.5,mid,1.0," gauge-day area means [4.2, 54.9]",36.1,192.0,3.1,0.0,1.5,45.6,81.3,179.0,5.3,0.0,4.0,45.6
+real_20220723,real,train,,2022-07-21 08:00,192,240,87.4,198.0,3.1,I,19.6,mid,1.0," gauge-day area means [2.1, 85.4]",36.6,191.0,5.64,0.0,3.0,32.7,82.9,186.0,6.08,0.0,4.9,32.7
+real_20220726,real,train,,2022-07-24 08:00,192,240,42.0,90.3,4.22,III,85.2,mid,1.0," gauge-day area means [4.9, 37.1]",38.5,201.0,2.91,0.0,4.6,61.1,72.5,195.0,4.85,0.0,9.7,61.1
+real_20230501,real,train,,2023-04-29 08:00,192,240,36.6,79.5,1.95,III,63.5,mid,1.0," gauge-day area means [0.2, 36.4]",27.1,232.0,2.64,0.0,1.7,57.4,65.7,167.0,4.98,0.0,5.3,57.4
+real_20230721,real,train,,2023-07-19 08:00,192,240,110.1,169.9,2.52,II,39.5,mid,1.0," gauge-day area means [36.8, 73.3]",88.4,166.0,8.1,0.0,8.6,63.8,171.5,164.0,8.57,0.0,26.4,63.8
+real_20230725,real,train,,2023-07-23 08:00,192,240,50.8,66.8,1.08,III,150.6,mid,1.0," gauge-day area means [1.8, 49.0]",45.0,198.0,3.52,0.0,2.5,65.1,96.5,193.0,7.31,0.0,6.3,65.1
+real_20230905,real,train,,2023-09-03 08:00,192,240,74.8,127.0,1.67,I,18.6,mid,1.0," gauge-day area means [3.7, 71.1]",21.2,232.0,2.21,0.0,0.9,28.4,64.4,199.0,4.89,0.0,1.1,28.4
+real_20240508,real,val,,2024-05-06 08:00,192,240,39.3,98.3,1.56,I,0.0,mid,1.0," gauge-day area means [0.7, 38.6]",2.9,237.0,1.86,0.0,0.5,15.6,19.2,228.0,3.5,0.0,0.5,15.6
+real_20240820,real,train,,2024-08-18 08:00,192,240,58.5,110.9,3.72,II,46.1,mid,1.0," gauge-day area means [5.8, 52.7]",30.5,231.0,2.72,0.0,0.9,47.0,79.3,197.0,6.78,0.0,3.5,47.0
+real_20240901,real,train,,2024-08-30 08:00,192,240,73.8,116.0,2.74,I,7.6,mid,1.0," gauge-day area means [7.9, 66.0]",26.2,235.0,2.81,0.0,1.0,26.7,62.5,196.0,3.38,0.0,1.3,26.7
+real_20250404,real,train,,2025-04-02 08:00,192,240,34.3,76.0,2.96,I,0.0,mid,1.0," gauge-day area means [0.0, 34.3]",0.2,226.0,0.33,0.0,0.5,13.2,14.3,211.0,3.36,0.0,0.5,13.2
+real_20250719,real,train,,2025-07-17 08:00,192,240,60.7,120.9,3.17,I,1.0,mid,1.0," gauge-day area means [20.6, 40.1]",15.5,237.0,3.24,0.0,0.5,23.9,42.7,209.0,3.62,0.0,0.6,23.9
+real_20250808,real,val,,2025-08-06 08:00,192,240,59.7,109.6,2.58,II,49.0,mid,1.0," gauge-day area means [0.3, 59.4]",38.8,173.0,3.13,0.0,1.4,47.0,89.4,167.0,7.29,0.0,3.7,47.0
+real_20250918,real,train,,2025-09-16 08:00,192,240,37.7,131.0,2.58,III,70.2,mid,1.0," gauge-day area means [0.9, 36.9]",27.4,176.0,2.53,0.0,3.4,62.6,71.4,172.0,6.22,0.0,6.0,62.6
+design_T2_1h,design,train,,,4,52,29.1,29.1,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 1 h total 29 mm, uniform",7.7,48.0,1.18,0.0,0.8,24.7,26.1,47.0,2.36,0.0,0.9,24.7
+design_T2_3h,design,train,,,12,60,41.9,41.9,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 3 h total 42 mm, uniform",23.0,53.0,2.2,0.0,1.0,35.3,50.8,28.0,3.16,0.0,1.2,35.3
+design_T2_6h,design,val,,,24,72,52.8,52.8,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 6 h total 53 mm, uniform",36.6,31.0,2.53,0.0,1.4,42.3,76.2,26.0,3.35,0.0,1.9,42.3
+design_T2_24h,design,train,,,96,144,83.9,83.9,18.31,II,,mid,1.0,"T=2 y, P24=84 mm, 24 h total 84 mm, uniform",63.8,90.0,7.4,0.0,3.8,55.9,114.3,72.0,7.87,0.0,11.2,55.9
+design_T10_1h,design,train,,,4,52,49.7,49.7,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 1 h total 50 mm, uniform",44.1,13.0,2.54,0.0,1.4,40.5,74.2,13.0,3.26,0.0,1.6,40.5
+design_T10_3h,design,train,,,12,60,71.7,71.7,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 3 h total 72 mm, uniform",96.2,13.0,4.94,0.0,3.0,51.5,140.4,13.0,7.25,0.0,4.6,51.5
+design_T10_6h,design,train,,,24,72,90.4,90.4,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 6 h total 90 mm, uniform",120.1,18.0,8.01,0.0,5.7,58.0,170.4,20.0,8.44,0.0,9.8,58.0
+design_T10_24h,design,test,,,96,144,143.5,143.5,31.34,II,,mid,1.0,"T=10 y, P24=143 mm, 24 h total 143 mm, uniform",170.2,42.0,8.97,0.0,17.7,69.6,227.4,43.0,9.39,0.0,36.3,69.6
+design_T25_1h,design,train,,,4,52,60.2,60.2,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 1 h total 60 mm, uniform",77.7,8.0,3.4,0.0,2.0,46.2,108.7,8.0,3.6,0.0,2.5,46.2
+design_T25_3h,design,test,,,12,60,86.8,86.8,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 3 h total 87 mm, uniform",140.6,11.0,7.97,0.0,5.3,56.9,183.6,11.0,8.33,0.0,8.0,56.9
+design_T25_6h,design,train,,,24,72,109.3,109.3,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 6 h total 109 mm, uniform",165.4,15.0,8.76,0.0,9.6,63.1,210.7,17.0,9.08,0.0,17.8,63.1
+design_T25_24h,design,train,,,96,144,173.5,173.5,37.89,II,,mid,1.0,"T=25 y, P24=174 mm, 24 h total 174 mm, uniform",228.3,41.0,9.55,0.0,24.1,73.8,283.5,41.0,9.97,0.0,44.3,73.8
+design_T100_1h,design,train,,,4,52,75.5,75.5,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 1 h total 76 mm, uniform",130.7,5.0,5.49,0.0,3.7,52.9,161.7,6.0,7.73,0.0,5.1,52.9
+design_T100_3h,design,train,,,12,60,108.9,108.9,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 3 h total 109 mm, uniform",201.6,9.0,8.89,0.0,10.1,63.0,240.1,11.0,9.14,0.0,16.0,63.0
+design_T100_6h,design,train,,,24,72,137.3,137.3,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 6 h total 137 mm, uniform",236.0,12.0,9.5,0.0,17.3,68.6,272.4,13.0,9.78,0.0,29.0,68.6
+design_T100_24h,design,train,,,96,144,217.9,217.9,47.58,II,,mid,1.0,"T=100 y, P24=218 mm, 24 h total 218 mm, uniform",310.1,40.0,10.38,0.0,32.0,78.1,364.7,39.0,11.87,0.0,53.3,78.1
+cell_1,design_cell,train,,,16,64,13.7,47.6,1.56,II,,mid,1.0,"moving cell: peak 80 mm/h, 25 km/h towards 90 deg, sigma 6 km, 4 h",3.9,44.0,1.97,0.0,1.4,33.1,16.7,33.0,3.19,0.0,1.5,33.1
+cell_2,design_cell,test,,,16,64,20.1,75.2,1.62,II,,mid,1.0,"moving cell: peak 120 mm/h, 20 km/h towards 60 deg, sigma 5 km, 4 h",16.1,16.0,2.86,0.0,1.5,42.5,30.8,16.0,3.43,0.0,1.6,42.5
+cell_3,design_cell,train,,,16,64,16.9,40.1,2.07,II,,mid,1.0,"moving cell: peak 60 mm/h, 30 km/h towards 135 deg, sigma 8 km, 4 h",2.7,53.0,1.03,0.0,1.1,27.0,16.7,39.0,2.35,0.0,1.2,27.0
+cell_4,design_cell,val,,,16,64,29.0,99.6,1.94,II,,mid,1.0,"moving cell: peak 100 mm/h, 15 km/h towards 45 deg, sigma 6 km, 4 h",28.7,17.0,5.6,0.0,0.7,49.1,47.8,20.0,7.32,0.0,0.7,49.1
+real_20190925_x1.5,variant,train,real_20190925,2019-09-23 08:00,192,240,91.8,208.1,1.97,I,32.3,mid,1.5,scaled x1.5,27.9,198.0,6.03,0.0,2.6,36.3,83.4,191.0,6.3,0.0,9.0,36.3
+real_20200917_x1.5,variant,train,real_20200917,2020-09-15 08:00,192,240,77.4,210.0,3.5,III,78.1,mid,1.5,scaled x1.5,88.1,148.0,8.54,0.0,13.8,75.1,148.2,148.0,9.04,0.0,29.9,75.1
+real_20200926_x1.5,variant,train,real_20200926,2020-09-24 08:00,192,240,87.5,167.7,3.04,I,33.3,mid,1.5,scaled x1.5,34.3,208.0,7.3,0.0,0.8,32.5,78.6,191.0,7.76,0.0,2.1,32.5
+real_20210715_x1.5,variant,train,real_20210715,2021-07-13 08:00,192,240,154.3,288.6,4.51,I,35.6,mid,1.5,scaled x1.5,97.3,183.0,8.34,0.0,7.8,50.1,164.9,182.0,8.73,0.0,23.4,50.1
+real_20210928_wet,variant,train,real_20210928,2021-09-26 08:00,192,240,59.0,81.4,1.26,III,50.5,mid,1.0,wet ground (AMC III),56.7,180.0,5.79,0.0,3.5,68.3,111.8,176.0,7.61,0.0,12.3,68.3
+real_20220723_wet,variant,train,real_20220723,2022-07-21 08:00,192,240,87.4,198.0,3.1,III,19.6,mid,1.0,wet ground (AMC III),89.6,182.0,7.53,0.0,15.0,77.0,161.0,181.0,8.09,0.0,27.3,77.0
+design_T10_3h_wet,variant,train,design_T10_3h,,12,60,71.7,71.7,31.34,III,,mid,1.0,wet ground,150.1,10.0,8.06,0.0,8.2,72.7,193.8,11.0,8.43,0.0,11.7,72.7
+design_T25_6h_lowdrain,variant,train,design_T25_6h,,24,72,109.3,109.3,37.89,II,,low,1.0,drains at half capacity,183.3,15.0,8.87,0.0,11.0,63.1,209.5,17.0,9.07,0.0,17.2,63.1
+design_T100_1h_highdrain,variant,train,design_T100_1h,,4,52,75.5,75.5,47.58,II,,high,1.0,drains at 1.5x capacity,121.5,6.0,5.4,0.0,3.4,52.9,163.0,6.0,7.76,0.0,5.1,52.9
+real_20201014_lowdrain,variant,test,real_20201014,2020-10-12 08:00,192,240,196.2,291.9,4.53,II,39.6,low,1.0,Oct 2020 with drains at half capacity,219.8,148.0,9.41,0.0,29.1,76.3,270.8,148.0,10.16,0.0,50.0,76.3
+cell_5,design_cell,train,,,16,64,2.6,18.2,0.3,II,,mid,1.0,"moving cell: peak 54 mm/h, 24 km/h towards 217 deg, sigma 3.2 km, 4 h, track +13 km off centre",,,,,,,0.1,50.0,0.47,0.0,6.8,8.1
+cell_6,design_cell,train,,,12,60,16.3,71.0,1.39,II,,mid,1.0,"moving cell: peak 48 mm/h, 12 km/h towards 341 deg, sigma 7.4 km, 3 h, track -4 km off centre",,,,,,,21.4,15.0,3.44,0.0,1.1,36.9
+cell_7,design_cell,train,,,16,64,6.3,32.9,0.82,II,,mid,1.0,"moving cell: peak 96 mm/h, 29 km/h towards 99 deg, sigma 4.0 km, 4 h, track +5 km off centre",,,,,,,6.3,41.0,1.56,0.0,2.8,24.2
+cell_8,design_cell,train,,,20,68,31.1,69.8,4.85,II,,mid,1.0,"moving cell: peak 96 mm/h, 34 km/h towards 198 deg, sigma 9.9 km, 5 h, track -9 km off centre",,,,,,,47.6,19.0,4.77,0.0,0.9,40.1
+cell_9,design_cell,train,,,20,68,27.0,76.9,2.77,II,,mid,1.0,"moving cell: peak 101 mm/h, 23 km/h towards 127 deg, sigma 7.1 km, 5 h, track +9 km off centre",,,,,,,42.0,20.0,4.81,0.0,2.1,43.5
+cell_10,design_cell,train,,,12,60,21.2,138.3,1.78,II,,mid,1.0,"moving cell: peak 135 mm/h, 12 km/h towards 168 deg, sigma 4.9 km, 3 h, track -13 km off centre",,,,,,,42.8,13.0,4.98,0.0,5.1,52.1
+cell_11,design_cell,train,,,12,60,40.0,123.1,4.38,II,,mid,1.0,"moving cell: peak 139 mm/h, 22 km/h towards 53 deg, sigma 7.7 km, 3 h, track +12 km off centre",,,,,,,83.3,11.0,7.32,0.0,8.6,54.8
+cell_12,design_cell,test,,,12,60,12.2,94.6,1.01,II,,mid,1.0,"moving cell: peak 64 mm/h, 9 km/h towards 72 deg, sigma 5.4 km, 3 h, track -1 km off centre",,,,,,,21.4,15.0,3.64,0.0,1.4,46.5
+cell_13,design_cell,train,,,12,60,4.7,38.1,0.73,II,,mid,1.0,"moving cell: peak 140 mm/h, 30 km/h towards 122 deg, sigma 3.1 km, 3 h, track +15 km off centre",,,,,,,2.7,56.0,0.96,0.0,3.8,20.2
+cell_14,design_cell,train,,,12,60,3.8,25.2,0.51,II,,mid,1.0,"moving cell: peak 91 mm/h, 30 km/h towards 20 deg, sigma 3.2 km, 3 h, track +10 km off centre",,,,,,,1.8,58.0,0.97,0.0,4.6,13.5
+cell_15,design_cell,train,,,20,68,9.0,53.2,0.74,II,,mid,1.0,"moving cell: peak 105 mm/h, 18 km/h towards 114 deg, sigma 3.6 km, 5 h, track -14 km off centre",,,,,,,7.2,26.0,1.8,0.0,2.9,26.6
+cell_16,design_cell,val,,,12,60,43.8,118.3,4.71,II,,mid,1.0,"moving cell: peak 132 mm/h, 23 km/h towards 46 deg, sigma 8.2 km, 3 h, track -9 km off centre",,,,,,,75.6,12.0,7.72,0.0,1.1,52.7
+cell_17,design_cell,train,,,16,64,2.2,14.1,0.26,II,,mid,1.0,"moving cell: peak 47 mm/h, 27 km/h towards 322 deg, sigma 3.2 km, 4 h, track -9 km off centre",,,,,,,0.0,45.0,0.15,0.0,7.8,5.0
+cell_18,design_cell,test,,,20,68,33.9,117.3,1.77,II,,mid,1.0,"moving cell: peak 50 mm/h, 9 km/h towards 105 deg, sigma 8.1 km, 5 h, track -0 km off centre",,,,,,,59.0,22.0,5.69,0.0,0.5,50.7
+rdesign_1,design,train,,,16,64,98.8,177.3,39.22,I,,mid,1.0,"T=30 y, 4.0 h, peak at 20%, non-uniform +-30 %, AMC I, drains mid",,,,,,,,,,,,
+rdesign_2,design,train,,,32,80,80.7,148.7,25.42,III,,high,1.0,"T=5 y, 8.0 h, peak at 16%, non-uniform +-30 %, AMC III, drains high",,,,,,,,,,,,
+rdesign_3,design,train,,,16,64,81.7,182.0,32.41,II,,mid,1.0,"T=12 y, 4.0 h, peak at 47%, non-uniform +-30 %, AMC II, drains mid",,,,,,,,,,,,
+rdesign_4,design,train,,,48,96,96.4,167.8,26.53,II,,high,1.0,"T=5 y, 12.0 h, peak at 68%, non-uniform +-30 %, AMC II, drains high",,,,,,,,,,,,
+rdesign_5,design,train,,,72,120,98.4,219.8,23.66,II,,low,1.0,"T=4 y, 18.0 h, peak at 45%, non-uniform +-30 %, AMC II, drains low",,,,,,,,,,,,
+rdesign_6,design,train,,,48,96,162.4,360.6,44.69,III,,high,1.0,"T=66 y, 12.0 h, peak at 15%, non-uniform +-30 %, AMC III, drains high",,,,,,,,,,,,
+rdesign_7,design,train,,,20,68,95.4,181.5,35.15,II,,low,1.0,"T=17 y, 5.0 h, peak at 68%, non-uniform +-30 %, AMC II, drains low",,,,,,,,,,,,
+rdesign_8,design,train,,,16,64,59.9,117.2,23.78,II,,mid,1.0,"T=4 y, 4.0 h, peak at 20%, non-uniform +-30 %, AMC II, drains mid",,,,,,,,,,,,
+rdesign_9,design,train,,,8,56,43.1,83.5,21.55,II,,mid,1.0,"T=3 y, 2.0 h, peak at 14%, non-uniform +-30 %, AMC II, drains mid",,,,,,,,,,,,
+rdesign_10,design,train,,,6,54,41.1,76.9,22.64,I,,high,1.0,"T=3 y, 1.5 h, peak at 40%, non-uniform +-30 %, AMC I, drains high",,,,,,,,,,,,
+rdesign_11,design,train,,,48,96,99.0,203.6,27.24,III,,mid,1.0,"T=6 y, 12.0 h, peak at 21%, non-uniform +-30 %, AMC III, drains mid",,,,,,,,,,,,
+rdesign_12,design,train,,,16,64,79.0,119.2,31.37,I,,high,1.0,"T=10 y, 4.0 h, peak at 73%, non-uniform +-30 %, AMC I, drains high",,,,,,,,,,,,
+rdesign_13,design,train,,,20,68,74.3,162.2,27.38,III,,high,1.0,"T=6 y, 5.0 h, peak at 53%, non-uniform +-30 %, AMC III, drains high",,,,,,,,,,,,
+rdesign_14,design,train,,,48,96,110.9,287.4,30.51,I,,high,1.0,"T=9 y, 12.0 h, peak at 40%, non-uniform +-30 %, AMC I, drains high",,,,,,,,,,,,
+rdesign_15,design,train,,,16,64,97.8,144.6,38.82,III,,high,1.0,"T=29 y, 4.0 h, peak at 13%, non-uniform +-30 %, AMC III, drains high",,,,,,,,,,,,
+rdesign_16,design,train,,,16,64,75.3,183.9,29.9,III,,high,1.0,"T=8 y, 4.0 h, peak at 80%, non-uniform +-30 %, AMC III, drains high",,,,,,,,,,,,
+rdesign_17,design,train,,,8,56,59.4,154.1,29.7,I,,low,1.0,"T=8 y, 2.0 h, peak at 14%, non-uniform +-30 %, AMC I, drains low",,,,,,,,,,,,
+rdesign_18,design,train,,,32,80,85.5,187.1,26.94,II,,high,1.0,"T=6 y, 8.0 h, peak at 65%, non-uniform +-30 %, AMC II, drains high",,,,,,,,,,,,
+rdesign_19,design,train,,,16,64,70.3,142.5,27.9,II,,mid,1.0,"T=6 y, 4.0 h, peak at 20%, non-uniform +-30 %, AMC II, drains mid",,,,,,,,,,,,
+rdesign_20,design,train,,,16,64,118.2,277.1,46.91,II,,high,1.0,"T=91 y, 4.0 h, peak at 73%, non-uniform +-30 %, AMC II, drains high",,,,,,,,,,,,
+rdesign_21,design,train,,,32,80,73.6,259.2,23.2,I,,mid,1.0,"T=4 y, 8.0 h, peak at 68%, non-uniform +-30 %, AMC I, drains mid",,,,,,,,,,,,
+rdesign_22,design,train,,,20,68,86.9,168.5,32.01,II,,high,1.0,"T=11 y, 5.0 h, peak at 21%, non-uniform +-30 %, AMC II, drains high",,,,,,,,,,,,
+rdesign_23,design,train,,,32,80,59.3,144.1,18.66,III,,high,1.0,"T=2 y, 8.0 h, peak at 71%, non-uniform +-30 %, AMC III, drains high",,,,,,,,,,,,
+rdesign_24,design,train,,,48,96,100.1,167.0,27.55,I,,low,1.0,"T=6 y, 12.0 h, peak at 55%, non-uniform +-30 %, AMC I, drains low",,,,,,,,,,,,
+rcell_1,design_cell,train,,,8,56,11.5,30.8,2.11,I,,mid,1.0,"moving cell(s): 58 mm/h 39 km/h 167 deg s8.2 2 h +7 km, AMC I",,,,,,,,,,,,
+rcell_2,design_cell,train,,,24,72,11.0,42.7,1.15,II,,mid,1.0,"moving cell(s): 62 mm/h 21 km/h 232 deg s5.9 6 h -13 km, AMC II",,,,,,,,,,,,
+rcell_3,design_cell,train,,,24,72,51.7,187.7,3.45,II,,mid,1.0,"moving cell(s): 99 mm/h 14 km/h 127 deg s7.3 6 h -10 km + 82 mm/h 9 km/h 254 deg s3.7 3 h -2 km, AMC II",,,,,,,,,,,,
+rcell_4,design_cell,train,,,20,68,25.5,63.7,2.2,II,,mid,1.0,"moving cell(s): 53 mm/h 19 km/h 248 deg s9.0 5 h -12 km, AMC II",,,,,,,,,,,,
+rcell_5,design_cell,train,,,8,56,8.4,63.0,1.06,III,,mid,1.0,"moving cell(s): 49 mm/h 11 km/h 175 deg s6.3 2 h +2 km, AMC III",,,,,,,,,,,,
+rcell_6,design_cell,train,,,24,72,20.7,60.6,2.81,I,,mid,1.0,"moving cell(s): 46 mm/h 30 km/h 193 deg s9.8 5 h -1 km + 91 mm/h 31 km/h 246 deg s3.1 6 h -7 km, AMC I",,,,,,,,,,,,
+rcell_7,design_cell,train,,,12,60,23.9,68.3,3.77,II,,mid,1.0,"moving cell(s): 125 mm/h 35 km/h 57 deg s7.5 3 h +11 km, AMC II",,,,,,,,,,,,
+rcell_8,design_cell,train,,,24,72,13.1,41.3,2.09,I,,mid,1.0,"moving cell(s): 87 mm/h 35 km/h 304 deg s6.7 6 h +11 km, AMC I",,,,,,,,,,,,
+rcell_9,design_cell,train,,,8,56,28.4,127.5,3.69,II,,mid,1.0,"moving cell(s): 61 mm/h 16 km/h 76 deg s3.1 2 h +1 km + 92 mm/h 19 km/h 356 deg s8.3 2 h -11 km, AMC II",,,,,,,,,,,,
+rcell_10,design_cell,train,,,24,72,7.7,25.2,0.88,II,,mid,1.0,"moving cell(s): 42 mm/h 26 km/h 335 deg s6.3 6 h -8 km, AMC II",,,,,,,,,,,,
+rcell_11,design_cell,train,,,24,72,90.1,253.0,4.2,I,,mid,1.0,"moving cell(s): 106 mm/h 9 km/h 139 deg s8.6 6 h -6 km, AMC I",,,,,,,,,,,,
+rcell_12,design_cell,train,,,24,72,36.1,195.9,3.15,III,,mid,1.0,"moving cell(s): 149 mm/h 31 km/h 159 deg s5.4 5 h -7 km + 130 mm/h 8 km/h 335 deg s3.3 6 h +3 km, AMC III",,,,,,,,,,,,
+rcell_13,design_cell,train,,,8,56,32.2,102.9,4.28,III,,mid,1.0,"moving cell(s): 112 mm/h 23 km/h 77 deg s8.4 2 h +3 km, AMC III",,,,,,,,,,,,
+rcell_14,design_cell,train,,,20,68,50.1,209.5,2.64,I,,mid,1.0,"moving cell(s): 125 mm/h 9 km/h 196 deg s6.3 5 h +8 km, AMC I",,,,,,,,,,,,
+rcell_15,design_cell,train,,,16,64,29.6,121.6,3.95,II,,mid,1.0,"moving cell(s): 100 mm/h 18 km/h 276 deg s6.2 2 h -13 km + 58 mm/h 32 km/h 267 deg s8.0 4 h -12 km, AMC II",,,,,,,,,,,,
+rcell_16,design_cell,train,,,24,72,13.4,51.3,2.52,II,,mid,1.0,"moving cell(s): 136 mm/h 39 km/h 336 deg s5.9 6 h +15 km, AMC II",,,,,,,,,,,,
+rcell_17,design_cell,train,,,24,72,65.7,141.1,4.87,II,,mid,1.0,"moving cell(s): 94 mm/h 16 km/h 92 deg s9.9 6 h -1 km, AMC II",,,,,,,,,,,,
+rcell_18,design_cell,train,,,8,56,14.6,82.3,1.83,III,,mid,1.0,"moving cell(s): 45 mm/h 27 km/h 239 deg s3.5 2 h -0 km + 42 mm/h 9 km/h 311 deg s8.3 2 h -2 km, AMC III",,,,,,,,,,,,
+rcell_19,design_cell,train,,,12,60,15.4,44.1,2.53,III,,mid,1.0,"moving cell(s): 87 mm/h 37 km/h 201 deg s7.3 3 h +8 km, AMC III",,,,,,,,,,,,
+rcell_20,design_cell,train,,,8,56,12.2,51.6,1.87,I,,mid,1.0,"moving cell(s): 148 mm/h 35 km/h 284 deg s4.8 2 h -5 km, AMC I",,,,,,,,,,,,
+rcell_21,design_cell,train,,,8,56,11.2,49.8,1.47,III,,mid,1.0,"moving cell(s): 48 mm/h 34 km/h 262 deg s3.3 2 h +4 km + 41 mm/h 17 km/h 73 deg s7.4 2 h +1 km, AMC III",,,,,,,,,,,,
+rcell_22,design_cell,train,,,20,68,4.0,24.4,0.5,II,,mid,1.0,"moving cell(s): 75 mm/h 27 km/h 120 deg s3.5 5 h -12 km, AMC II",,,,,,,,,,,,
+rcell_23,design_cell,train,,,20,68,32.5,72.3,4.84,II,,mid,1.0,"moving cell(s): 99 mm/h 33 km/h 110 deg s9.7 5 h -10 km, AMC II",,,,,,,,,,,,
+rcell_24,design_cell,train,,,12,60,19.2,104.8,2.62,III,,mid,1.0,"moving cell(s): 54 mm/h 35 km/h 203 deg s6.1 3 h -8 km + 75 mm/h 12 km/h 206 deg s6.1 2 h -1 km, AMC III",,,,,,,,,,,,
+real_20190925_s1,variant,train,real_20190925,,192,240,48.5,99.2,1.15,I,32.3,mid,0.72,"rain shifted (+7.2, -4.8) km, scaled x0.72",,,,,,,,,,,,
+real_20200917_s2,variant,train,real_20200917,,192,240,44.8,94.3,1.99,III,78.1,mid,0.99,"rain shifted (+9.6, +9.6) km, scaled x0.99",,,,,,,,,,,,
+real_20200926_s3,variant,train,real_20200926,,192,240,67.5,135.1,2.32,I,33.3,mid,1.21,"rain shifted (+4.8, -4.8) km, scaled x1.21",,,,,,,,,,,,
+real_20210715_s4,variant,train,real_20210715,,192,240,149.8,262.0,4.46,I,35.6,mid,1.36,"rain shifted (-2.4, -7.2) km, scaled x1.36",,,,,,,,,,,,
+real_20210928_s5,variant,train,real_20210928,,192,240,63.7,89.1,1.39,II,50.5,mid,1.09,"rain shifted (-2.4, +4.8) km, scaled x1.09",,,,,,,,,,,,
+real_20220723_s6,variant,train,real_20220723,,192,240,70.2,172.6,2.54,I,19.6,mid,0.87,"rain shifted (-4.8, +2.4) km, scaled x0.87",,,,,,,,,,,,
+real_20220726_s7,variant,train,real_20220726,,192,240,59.8,123.4,6.24,III,85.2,mid,1.37,"rain shifted (+7.2, -7.2) km, scaled x1.37",,,,,,,,,,,,
+real_20230501_s8,variant,train,real_20230501,,192,240,33.0,65.2,1.98,III,63.5,mid,0.82,"rain shifted (+9.6, -9.6) km, scaled x0.82",,,,,,,,,,,,
+real_20230721_s9,variant,train,real_20230721,,192,240,111.3,160.9,2.36,II,39.5,mid,0.95,"rain shifted (+9.6, -4.8) km, scaled x0.95",,,,,,,,,,,,
+real_20230725_s10,variant,train,real_20230725,,192,240,39.5,51.3,0.87,III,150.6,mid,0.77,"rain shifted (-2.4, +4.8) km, scaled x0.77",,,,,,,,,,,,
+real_20230905_s11,variant,train,real_20230905,,192,240,90.6,167.1,2.05,I,18.6,mid,1.32,"rain shifted (-7.2, -4.8) km, scaled x1.32",,,,,,,,,,,,
+real_20240820_s12,variant,train,real_20240820,,192,240,73.2,134.8,4.4,II,46.1,mid,1.22,"rain shifted (-9.6, -2.4) km, scaled x1.22",,,,,,,,,,,,
+real_20240901_s13,variant,train,real_20240901,,192,240,76.6,111.1,2.68,I,7.6,mid,1.03,"rain shifted (-7.2, -2.4) km, scaled x1.03",,,,,,,,,,,,
+real_20250404_s14,variant,train,real_20250404,,192,240,33.6,76.2,2.95,I,0.0,mid,1.0,"rain shifted (+0.0, +7.2) km, scaled x1.00",,,,,,,,,,,,
+real_20250719_s15,variant,train,real_20250719,,192,240,59.0,131.8,3.18,I,1.0,mid,1.09,"rain shifted (+9.6, -4.8) km, scaled x1.09",,,,,,,,,,,,
+real_20250918_s16,variant,train,real_20250918,,192,240,53.6,177.4,3.45,III,70.2,mid,1.35,"rain shifted (+4.8, -4.8) km, scaled x1.35",,,,,,,,,,,,
