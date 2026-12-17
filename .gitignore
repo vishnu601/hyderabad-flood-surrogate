@@ -6,3 +6,4 @@ cache/
 *.zarr
 __pycache__/
 .DS_Store
+sim/flood_sim
