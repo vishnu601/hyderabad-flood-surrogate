@@ -37,6 +37,26 @@ Not modelled yet: reservoir releases, lake weirs, rain on the dam faces, roads a
 - **All 50 pass the mass check** (largest error 0.0000 %). 15–30 s per real storm on the Mac with 8 in parallel.
 - Weak spot: Open-Meteo's hourly shape is smooth, so real storms peak at only 1–4.5 mm per 15 min (area mean) — cloudburst bursts are flattened. Design storms carry the intense bursts.
 
+## Step 5 — Train v1 surrogate: DONE (beats both baselines; misses the long-term CSI target)
+`scripts/surrogate.py`. Reference taken from the Bangkok repo: **only its flood surrogate model** (guide Part A4–A6: U-Net + FiLM, forcing vector, log1p(10·m) targets, wet-weighted loss, T^-0.5 sampling, AdamW + OneCycle). Changed for Hyderabad: widths 16/32/64/96/128 (1.8 M parameters), 3 outputs (depth, speed, wet probability), elevation as z-score (trap 5), 18 static channels, **5 spatial rain channels** (trailing 1/4/12/48-step sums + cumulative; guide B6.1 upgrade), forcing vector of 21 (15 rain features + antecedent rain, AMC, drain multiplier, rain centroid x/y, spread).
+Training: 12,000 steps, batch 4, lr 1e-3, MPS, 15.3 min (0.078 s/step). Validation CSI 0.66 at the end (4 val storms).
+
+**Test: 6 held-out storms, scored against the SIMULATOR (not real floods), 0.15 m, study area, lakes excluded:**
+
+| Method | CSI | POD | FAR | RMSE (m) | Wet RMSE (m) | Peak-area error | Max-depth CSI |
+|---|---|---|---|---|---|---|---|
+| **Surrogate** | **0.773** | 0.816 | 0.074 | 0.039 | 0.291 | −12.4 % | 0.758 |
+| Nearest training storm | 0.492 | 0.534 | 0.257 | 0.085 | 0.588 | −38.4 % | 0.472 |
+| Always dry | 0.000 | 0.000 | – | 0.139 | 0.936 | −100 % | 0.000 |
+
+Per storm (surrogate CSI / peak-area error): Oct 2020 13–14 0.86 / −4 %; Oct 2020 17–18 0.85 / −0.3 %; Oct 2020 low drains 0.84 / −16 %; T10 24 h 0.93 / −3 %; T25 3 h 0.94 / +3 %; **moving cell 2: 0.23 / −55 %** (only 2 moving cells in training — add more).
+Against the long-term targets: CSI 0.77 < 0.80 (miss); mean peak-area error −12 % is inside ±15 % but the moving cell is far outside.
+
+## Step 6 — Demo page: DONE
+`demo/index.html` (static, no internet needed). Build data: `.venv/bin/python scripts/export_demo.py`. Serve: `python3 -m http.server -d demo 8765`, open http://localhost:8765.
+Pick one of 9 storms (6 held-out tests, 3 training, each labelled), switch Simulation / AI surrogate, play, hover for depth, click for depth over time (both lines), worst-hit areas now or at event peak (OSM suburb/neighbourhood points, water in lakes and nalas not counted). Labels "Prototype — not a warning system", honesty notes and data credits on the page.
+Known: some deep spots (~2 m) are DEM pits (quarries, building sites) the simulator fills; not checked one by one.
+
 ## Step 7 — Reality check, October 2020 (VALIDATION.md level 2): simulation FAILS
 Pass marks were written into `scripts/reality_check.py` before running: ≥ 70 % of listed places (tank breaches excluded) with ≥ 0.15 m within 300 m (lake and nala water not counted), and above the 95th percentile of 1,000 random draws of built-up points.
 - Place locations: 34 rows → 21 matched to one OSM point, 3 ambiguous (Indira/Shivaji Nagar, Bandlaguda), 10 not found in OSM. **Candidates in `data/validation/flooded_places_oct2020_candidates.csv`, all marked UNCHECKED.** The original file was not changed.
@@ -47,6 +67,7 @@ Pass marks were written into `scripts/reality_check.py` before running: ≥ 70 %
 | mid (assumed) | 15 | 3 | 20 % | 24 % | 40 % | no |
 | high (1.5×) | 15 | 1 | 7 % | 16 % | 33 % | no |
 | tank breaches, mid | 3 | 2 | (scored separately) | | | – |
+| **AI surrogate** (mid) | 15 | 3 | 20 % | 28 % | 47 % | no — it copies the simulator, misses included |
 
 Misses (mid): Tolichowki ×2, Rasoolpura, Chaderghat, Moosarambagh, Balapur, Osman Nagar, Saroornagar, LB Nagar, Falaknuma, Vanasthalipuram, Rajiv Nagar. Hits: Al Jubail Colony (both storms), Phool Bagh.
 Why (diagnosis, not tuned — 13 Oct must stay an untouched test):
