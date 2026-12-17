@@ -16,7 +16,7 @@ for sid in df.id:
                      max_depth_m=round(float(dep[:, m].max()) / 100, 2), mass_error_pct=r["mass_error_pct"],
                      left_grid_pct=round(100 * r["boundary_out_m3"] / max(r["rain_m3"], 1), 1),
                      runoff_pct=round(100 * r["excess_m3"] / max(r["rain_m3"], 1), 1)))
-out = df.merge(pd.DataFrame(rows), on="id")
+out = df.drop(columns=[c for c in rows[0] if c != "id" and c in df.columns]).merge(pd.DataFrame(rows), on="id")
 out.to_csv(os.path.join(L.ROOT, "data", "hyderabad", "scenarios.csv"), index=False)
 print(out[["id", "split", "rain_mean_mm", "peak_flooded_km2", "max_depth_m", "runoff_pct", "left_grid_pct", "mass_error_pct"]].to_string())
 z = s.dem_m.values; gy, gx = np.gradient(z, 150.0)

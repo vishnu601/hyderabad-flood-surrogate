@@ -43,6 +43,10 @@ impervious_frac: {source: "guide D7 table", built_up: 0.85, bare: 0.30, water: 1
 drains:
   capacity_mmph_mid: {value: 20, source: "assumed (guide C7.9: 12-25 mm/h older drains)", note: "Applied as capacity x built-up fraction of the cell"}
   scenario_multipliers: {low: 0.5, mid: 1.0, high: 1.5, source: "VALIDATION.md: run low/mid/high drain capacity"}
+  mode: {value: 1, note: "1 = drains carry water to the nearest receiving cell (v2, 17 Dec 2026). 0 = drains delete water (guide C7.9, used in v1)", source: "assumed: storm drains outfall into nalas, which can back up"}
+  receiver_min_upstream_cells: {value: 100, source: "assumed (same threshold as the DEM channel network in build_static.py)", note: "receivers = OSM nalas + DEM channels draining >= 2.25 km2 + lakes"}
+  backwater_m: {value: 0.3, source: "assumed", note: "drain flow falls linearly to zero as the receiver's water level rises to within this of the street level"}
+  blockage: {value: 0.25, source: "assumed, middle of guide C7.9 range 0-50 % (silt and garbage)", note: "chosen before re-running, not tuned on any storm"}
 
 reservoirs:
   releases: {value: "none in v1", source: "assumed", note: "Osman Sagar / Himayat Sagar release records are a government request (HMWSSB). Oct 2020 had real releases, so v1 under-represents Musi flooding."}

@@ -76,3 +76,32 @@ Why (diagnosis, not tuned — 13 Oct must stay an untouched test):
 3. **Musi overflow** (Chaderghat, Moosarambagh) needs the Osman/Himayat Sagar releases and the upstream catchment, which are not modelled.
 4. Lake spillover places (Tolichowki, Saroornagar, Balapur) need lake full-tank levels and weirs; lakes here start 0.5 m below their spill point and overflow only by DEM.
 Next fixes, to be tested on OTHER storms first: drains that hand water to the nearest nala instead of deleting it, a blockage factor, sub-daily rain from IMERG, reservoir releases.
+
+## v2 drains (17 Dec 2026, after the first Oct 2020 check)
+**Change:** drains no longer delete water. Each cell's drain flow (capacity × built-up fraction, minus 25 % blockage) is carried to the nearest receiving cell — an OSM nala, a DEM channel draining ≥ 2.25 km², or a lake (median 0.47 km away for built-up cells, at most 2.2 km). Flow falls to zero as the receiver's water rises to within 0.3 m of street level (backed-up outfall). Water is conserved; nothing leaves except at the grid edge. All values in `configs/assumptions.yaml` (drains.mode, receiver_min_upstream_cells, backwater_m, blockage), chosen before re-running, not tuned. `sim/flood_sim.c` keeps the old behaviour as `drain_mode 0`.
+- Physics tests (`scripts/test_sim.py`): still PASS (still water, no rain, mass error 0.0000 %).
+- Old vs new on four storms that are not Oct 2020 (`scripts/compare_drains.py`, `checks/drains_v1_v2.png`): v1 deleted 18–34 % of the rain; flooded built-up area rises from 0.3–15 km² to 15–37 km², water now gathers along the city's nala network. No real observations exist for these storms, so this is a plausibility check only.
+- All 50 storms re-simulated, all pass the mass check. v1 numbers kept in `scenarios.csv` as `*_v1` columns.
+
+**Oct 2020 places test, run once with v2 (same pass marks):**
+
+| Simulation, drains | Hits / 15 | Hit rate | Random mean | Random 95th pct | Pass |
+|---|---|---|---|---|---|
+| low | 10 | 67 % | 53 % | 73 % | no |
+| mid | 9 | 60 % | 46 % | 67 % | no |
+| high | 9 | 60 % | 41 % | 60 % | no |
+
+Up from 20 % (mid) and stable across drain settings, but still **FAIL**: below 70 %, and not clearly better than random built-up points (more of the city floods now, so random points hit more too). Misses (mid): Moosarambagh (Musi — needs reservoir releases), Osman Nagar, LB Nagar, Falaknuma, Vanasthalipuram, Rajiv Nagar (0.13 m, just under).
+**Honesty note:** the drain change was motivated by the first look at this test, so 13 Oct 2020 is no longer a fully blind test. No value was tuned on it, and it was run once. Further changes must be checked on other storms (and on waterlogging points once GHMC shares them) before touching 13 Oct again.
+
+**Surrogate retrained on the v2 simulations** (same settings, 12,000 steps, 20.7 min). Test, 6 held-out storms, scored against the SIMULATOR (v1 numbers in `runs/model_v1/`):
+
+| Method | CSI | POD | FAR | Wet RMSE (m) | Peak-area error | Max-depth CSI |
+|---|---|---|---|---|---|---|
+| **Surrogate v2** | **0.863** | 0.904 | 0.058 | 0.183 | −4.2 % | 0.843 |
+| Nearest training storm | 0.622 | 0.676 | 0.173 | 0.526 | −23.5 % | 0.605 |
+| Always dry | 0.000 | 0.000 | – | 1.082 | −100 % | 0.000 |
+
+Per storm CSI / peak-area: Oct 2020 13–14 0.91 / −3 %; Oct 2020 17–18 0.89 / −3 %; Oct 2020 low drains 0.90 / −8 %; T10 24 h 0.95 / −1 %; T25 3 h 0.95 / +1 %; moving cell 2 0.57 / −11 %. Meets the CSI 0.80 and ±15 % peak-area targets **against the simulator** on average; the moving cell is still the weak storm.
+AI on the Oct 2020 places test: 10 / 15 (67 %) vs random 95th percentile 67 % → **FAIL** (not above random, below 70 %). Demo data re-exported with v2.
+Still to fix for real-world accuracy: sub-daily rain timing (IMERG, needs a NASA Earthdata login), Osman/Himayat Sagar releases, lake full-tank levels, checked place and gauge locations.

@@ -66,6 +66,25 @@ def initial_depth(freeboard_m):
     return np.clip(level - s.bed_m.values, 0, None).astype("float32")
 
 
+_DTO = None
+
+
+def drain_targets():
+    """Nearest receiving cell for every cell: mapped nala, DEM channel (>= 100 upstream cells) or lake.
+    Receiving cells themselves get -1 (their drains, if any, have nowhere else to go)."""
+    global _DTO
+    if _DTO is None:
+        from scipy import ndimage
+        s = static()
+        thr = A["drains"]["receiver_min_upstream_cells"]["value"]
+        recv = (s.nala_mask.values == 1) | (s.flow_acc_cells.values >= thr) | (s.lake_mask.values == 1)
+        _, (ri, ci) = ndimage.distance_transform_edt(~recv, return_indices=True)
+        to = (ri * s.sizes["x"] + ci).astype("int32")
+        to[recv] = -1
+        _DTO = to
+    return _DTO
+
+
 def prepare(run_dir, sc, closed=False, h0=None, bed=None):
     s = static()
     os.makedirs(run_dir, exist_ok=True)
@@ -73,6 +92,10 @@ def prepare(run_dir, sc, closed=False, h0=None, bed=None):
     rain = np.ascontiguousarray(sc["rain_mm"], dtype="float32")
     assert rain.shape[1:] == (ny, nx), rain.shape
     mult = 0.0 if sc.get("drain") == "off" else A["drains"]["scenario_multipliers"][sc.get("drain", "mid")]
+    mode = sc.get("drain_mode", A["drains"]["mode"]["value"])
+    if mode == 1:
+        mult *= 1 - A["drains"]["blockage"]["value"]
+        np.ascontiguousarray(drain_targets()).tofile(os.path.join(run_dir, "drain_to.i32"))
     cn = cn_amc(s.curve_number.values.astype("float64"), sc.get("amc", "II"))
     arrays = {
         "bed.f32": s.bed_m.values if bed is None else bed,
@@ -85,7 +108,8 @@ def prepare(run_dir, sc, closed=False, h0=None, bed=None):
     for k, v in arrays.items():
         np.ascontiguousarray(v, dtype="float32").tofile(os.path.join(run_dir, k))
     with open(os.path.join(run_dir, "params.txt"), "w") as f:
-        f.write(f"nx {nx}\nny {ny}\nt_rain {rain.shape[0]}\nt_out {sc['t_out']}\ndx 150\nclosed {int(closed)}\n")
+        f.write(f"nx {nx}\nny {ny}\nt_rain {rain.shape[0]}\nt_out {sc['t_out']}\ndx 150\nclosed {int(closed)}\n"
+                f"drain_mode {mode}\nbackwater_m {A['drains']['backwater_m']['value']}\n")
 
 
 def run(run_dir, keep_inputs=False):
@@ -93,7 +117,7 @@ def run(run_dir, keep_inputs=False):
     if r.returncode:
         raise RuntimeError(r.stderr)
     if not keep_inputs:
-        for k in ("rain.f32", "bed.f32", "manning.f32", "cn.f32", "drain_mmph.f32", "h0.f32"):
+        for k in ("rain.f32", "bed.f32", "manning.f32", "cn.f32", "drain_mmph.f32", "h0.f32", "drain_to.i32"):
             p = os.path.join(run_dir, k)
             if os.path.exists(p):
                 os.remove(p)

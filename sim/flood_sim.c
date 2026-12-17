@@ -14,8 +14,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-static int NX, NY, T_RAIN, T_OUT, CLOSED = 0;
-static double DX = 150, OUT_EVERY = 900, RAIN_STEP = 900, CFL = 0.7, DT_MAX = 30, LAMBDA = 0.2, EDGE_DROP = 0.15;
+static int NX, NY, T_RAIN, T_OUT, CLOSED = 0, DRAIN_MODE = 0;
+static double DX = 150, OUT_EVERY = 900, RAIN_STEP = 900, CFL = 0.7, DT_MAX = 30, LAMBDA = 0.2, EDGE_DROP = 0.15, BACKWATER = 0.3;
 static char DIR[1024];
 
 static void *load(const char *name, size_t elem, size_t n) {
@@ -35,6 +35,7 @@ static void params(void) {
         else if (!strcmp(k, "dx")) DX = v; else if (!strcmp(k, "closed")) CLOSED = (int)v;
         else if (!strcmp(k, "cfl")) CFL = v; else if (!strcmp(k, "dt_max")) DT_MAX = v;
         else if (!strcmp(k, "lambda")) LAMBDA = v; else if (!strcmp(k, "edge_drop")) EDGE_DROP = v;
+        else if (!strcmp(k, "drain_mode")) DRAIN_MODE = (int)v; else if (!strcmp(k, "backwater_m")) BACKWATER = v;
     }
     fclose(f);
 }
@@ -52,6 +53,9 @@ int main(int argc, char **argv) {
     double *h = calloc(N, 8), *qx = calloc((size_t)NY * (NX + 1), 8), *qy = calloc((size_t)(NY + 1) * NX, 8);
     double *S = malloc(N * 8), *Pc = calloc(N, 8), *Qc = calloc(N, 8), *src = calloc(N, 8), *fac = malloc(N * 8);
     double *dsink = malloc(N * 8), *hmax = calloc(N, 8);
+    /* drain_mode 0: drains delete water (guide C7.9). drain_mode 1: drains carry it to the nearest receiving cell
+       (nala, DEM channel or lake, index in drain_to.i32) and stop when that receiver backs up to street level. */
+    int *dto = DRAIN_MODE == 1 ? load("drain_to.i32", 4, N) : NULL;
     for (size_t c = 0; c < N; c++) { h[c] = h0[c]; S[c] = 25400.0 / fmax(cn[c], 1.0) - 254.0; dsink[c] = drain[c] / 1000.0 / 3600.0; }
 
     char p[1200];
@@ -61,7 +65,7 @@ int main(int argc, char **argv) {
 
     const double g = 9.81, A = DX * DX;
     double V0 = 0; for (size_t c = 0; c < N; c++) V0 += h[c] * A;
-    double rain_in = 0, excess_in = 0, drain_out = 0, bnd_out = 0, neg_fix = 0;
+    double rain_in = 0, excess_in = 0, drain_out = 0, drain_moved = 0, bnd_out = 0, neg_fix = 0;
     double t = 0, t_end = T_OUT * OUT_EVERY, next_out = OUT_EVERY; long steps = 0; int rstep = -1, nout = 0;
     double max_speed_seen = 0;
 
@@ -165,11 +169,21 @@ int main(int argc, char **argv) {
             double div = (qx[(size_t)j * (NX + 1) + i] - qx[(size_t)j * (NX + 1) + i + 1] + qy[(size_t)j * NX + i] - qy[(size_t)(j + 1) * NX + i]) / DX;
             double hn = h[c] + dt * (src[c] + div);
             excess_in += src[c] * dt * A;
-            double d = fmin(hn > 0 ? hn : 0, dsink[c] * dt);
-            hn -= d; drain_out += d * A;
+            if (DRAIN_MODE == 0) { double d = fmin(hn > 0 ? hn : 0, dsink[c] * dt); hn -= d; drain_out += d * A; }
             if (hn < 0) { neg_fix += -hn * A; hn = 0; }                 /* should be ~0 thanks to the limiter */
             h[c] = hn;
             if (hn > hmax[c]) hmax[c] = hn;
+        }
+        if (DRAIN_MODE == 1) {
+            for (size_t c = 0; c < N; c++) {
+                if (dsink[c] <= 0 || h[c] <= 0 || dto[c] < 0) continue;
+                size_t r = (size_t)dto[c];
+                double eff = (z[c] - (z[r] + h[r])) / BACKWATER;          /* outfall submerged -> no flow */
+                if (eff <= 0) continue; if (eff > 1) eff = 1;
+                double d = fmin(h[c], dsink[c] * dt * eff);
+                h[c] -= d; h[r] += d; drain_moved += d * A;
+                if (h[r] > hmax[r]) hmax[r] = h[r];
+            }
         }
         t += dt; steps++;
         /* ---- output */
@@ -198,9 +212,9 @@ int main(int argc, char **argv) {
     double resid = (V1 - V0) - (excess_in - drain_out - bnd_out);
     double denom = fmax(excess_in, 1e-9);
     snprintf(p, sizeof p, "%s/result.txt", DIR); FILE *fr = fopen(p, "w");
-    fprintf(fr, "steps %ld\noutputs %d\nrain_m3 %.3f\nexcess_m3 %.3f\ninfiltrated_m3 %.3f\ndrain_m3 %.3f\nboundary_out_m3 %.3f\n"
+    fprintf(fr, "steps %ld\noutputs %d\nrain_m3 %.3f\nexcess_m3 %.3f\ninfiltrated_m3 %.3f\ndrain_m3 %.3f\ndrain_moved_m3 %.3f\nboundary_out_m3 %.3f\n"
                 "storage_start_m3 %.3f\nstorage_end_m3 %.3f\nresidual_m3 %.6f\nneg_fix_m3 %.6f\nmass_error_pct %.6f\nmax_speed_ms %.3f\n",
-            steps, nout, rain_in, excess_in, rain_in - excess_in, drain_out, bnd_out, V0, V1, resid, neg_fix,
+            steps, nout, rain_in, excess_in, rain_in - excess_in, drain_out, drain_moved, bnd_out, V0, V1, resid, neg_fix,
             100.0 * (fabs(resid) + neg_fix) / fmax(denom, V0 * 1e-3), max_speed_seen);
     fclose(fr);
     snprintf(p, sizeof p, "%s/hmax.f32", DIR); FILE *fm = fopen(p, "wb");
