@@ -1,0 +1,8 @@
+data/hyderabad/raw/
+runs/
+cache/
+.venv/
+*.npy
+*.zarr
+__pycache__/
+.DS_Store
