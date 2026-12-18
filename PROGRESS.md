@@ -138,3 +138,25 @@ Test, same 8 held-out storms, scored against the SIMULATOR (v3 files in `runs/mo
 
 Per storm CSI v3 → v4: Oct 2020 13–14 0.91 → 0.92; Oct 2020 17–18 0.89 → 0.91; Oct 2020 low drains 0.90 → 0.92; T10 24 h 0.95 → 0.96; T25 3 h 0.95 → 0.95; cell_2 0.68 → 0.76; cell_12 0.75 → 0.82; cell_18 0.78 → 0.88. Every test storm improved or held. Meets the long-term targets (CSI 0.80, peak area ±15 %) **against the simulator** on 7 of 8 storms; cell_2 (0.76) is the one below.
 Validation CSI 0.83 → 0.88. Oct 2020 real-places test for the AI: still 10 / 15 (67 %) = random 95th percentile → FAIL. Better copying of the simulator cannot fix the simulator's own misses.
+
+## Asked for CSI 0.99: how high can it go? (18 Dec 2026)
+**Ceiling test** (`scripts/ceiling.py`, results `runs/ceiling/ceiling.csv`): each of the 8 test storms re-run in the simulator with all rain multiplied by 0.98, 0.99, 1.01 or 1.02, then scored against the original run exactly as the AI is scored (0.15 m, lakes excluded). All 32 runs pass the mass check (0.0000 %).
+
+| Rain change | −2 % | −1 % | +1 % | +2 % |
+|---|---|---|---|---|
+| Mean CSI, simulator vs itself | 0.979 | 0.990 | 0.989 | 0.979 |
+
+Worst storms are the moving cells (cell_2 0.965 at ±2 %). So **CSI 0.99 against the simulator means matching it as closely as a 1 % change in rain does**. No rain gauge, radar or reanalysis is that accurate (errors of 10–30 % are normal), so above ~0.98 the extra agreement carries no real-world meaning. It is still a useful target for how well the AI copies the simulator.
+**v4 on its own training storms**: CSI 0.937 (best single storm 0.957), test 0.890. It cannot reach 0.99 even on storms it has seen, so it also needs more capacity, not only more data.
+
+### v5 (bigger model) stopped early (18 Dec 2026)
+- v5: widths 32, 64, 128, 192, 256; spatial scales 1-96; planned 40,000 steps. Stopped at step 25,000 because the laptop had to shut down (the learning rate was still high, so this is not its final quality).
+- Same 8 test storms, scored against the **simulator** (not real floods), 0.15 m, lakes excluded:
+
+| Model | CSI | POD | FAR | wet RMSE | peak-area error | max-depth CSI |
+|---|---|---|---|---|---|---|
+| v4 (current, in demo) | 0.890 | 0.932 | 0.049 | 0.143 m | -1.6 % | 0.877 |
+| v5 @ 25k steps | 0.887 | 0.937 | 0.057 | 0.149 m | -0.9 % | 0.887 |
+
+- Result: no real improvement yet. v4 stays in `runs/model` and the demo. v5 checkpoint kept locally in `runs/model_v5/` and can resume to 40,000 with the same command (it resumes from `ckpt.pt`).
+- CSI 0.99 is **not reached**. The ceiling test shows 0.99 is about as close as the simulator matches itself after a 1 % rain change.

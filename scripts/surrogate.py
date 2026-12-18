@@ -28,12 +28,12 @@ import rain_lib as R  # noqa: E402
 import sim_lib as L  # noqa: E402
 
 RUNS = os.path.join(L.ROOT, "runs", "storms")
-OUT = os.path.join(L.ROOT, "runs", "model")
+OUT = os.environ.get("SURR_OUT") or os.path.join(L.ROOT, "runs", "model")
 CSV = os.path.join(L.ROOT, "data", "hyderabad", "scenarios.csv")
 THR = 0.15
-WIDTHS = (16, 32, 64, 96, 128)
+WIDTHS = tuple(int(v) for v in os.environ.get("SURR_WIDTHS", "16,32,64,96,128").split(","))
 TRAIL = (1, 2, 4, 8, 12, 24, 48, 96, 192, 384)
-SPATIAL = (1, 4, 12, 48)
+SPATIAL = tuple(int(v) for v in os.environ.get("SURR_SPATIAL", "1,4,12,48").split(","))
 DRAIN_MULT = {"low": 0.5, "mid": 1.0, "high": 1.5}
 AMC_CODE = {"I": -1.0, "II": 0.0, "III": 1.0}
 DEV = torch.device("mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu")
@@ -226,7 +226,7 @@ def train(steps, batch, lr, resume=True):
             print(msg, flush=True); log.write(msg + "\n"); log.flush()
         if (step + 1) % 500 == 0 or step + 1 == steps:
             torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), step=step + 1,
-                            steps_total=steps, cin=cin, gdim=G.shape[1]), ck)
+                            steps_total=steps, cin=cin, gdim=G.shape[1], widths=WIDTHS, spatial=SPATIAL), ck)
             if va.ids:
                 m = evaluate_set(model, run, va, max_steps=12)
                 msg = f"  val@{step+1}: CSI {m['csi']:.3f} FAR {m['far']:.3f} wet RMSE {m['wet_rmse']:.3f} m"
@@ -237,8 +237,10 @@ def train(steps, batch, lr, resume=True):
 
 
 def load_model():
+    global SPATIAL
     c = torch.load(os.path.join(OUT, "ckpt.pt"), map_location=DEV)
-    model = UNetFiLM(c["cin"], c["gdim"]).to(DEV)
+    SPATIAL = tuple(c.get("spatial", (1, 4, 12, 48)))
+    model = UNetFiLM(c["cin"], c["gdim"], tuple(c.get("widths", (16, 32, 64, 96, 128)))).to(DEV)
     sd = os.path.join(OUT, "model.pt")
     model.load_state_dict(torch.load(sd, map_location=DEV) if os.path.exists(sd) else c["model"])
     model.eval()
