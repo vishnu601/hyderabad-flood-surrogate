@@ -1,0 +1,15 @@
+real_20201014                AI CSI 0.922 FAR 0.048 wetRMSE 0.182 peakArea -1.4% | nearest real_20230721 CSI 0.625 | dry CSI 0.000
+real_20201018                AI CSI 0.913 FAR 0.059 wetRMSE 0.144 peakArea -1.3% | nearest real_20230725 CSI 0.597 | dry CSI 0.000
+design_T10_24h               AI CSI 0.955 FAR 0.020 wetRMSE 0.102 peakArea +0.3% | nearest design_T25_24h CSI 0.898 | dry CSI 0.000
+design_T25_3h                AI CSI 0.951 FAR 0.021 wetRMSE 0.073 peakArea +1.4% | nearest design_T10_3h CSI 0.821 | dry CSI 0.000
+cell_2                       AI CSI 0.763 FAR 0.079 wetRMSE 0.195 peakArea -4.8% | nearest cell_10 CSI 0.140 | dry CSI 0.000
+real_20201014_lowdrain       AI CSI 0.922 FAR 0.047 wetRMSE 0.180 peakArea -1.4% | nearest real_20230721 CSI 0.613 | dry CSI 0.000
+cell_12                      AI CSI 0.820 FAR 0.043 wetRMSE 0.143 peakArea -7.5% | nearest rcell_2 CSI 0.065 | dry CSI 0.000
+cell_18                      AI CSI 0.877 FAR 0.073 wetRMSE 0.123 peakArea +2.2% | nearest rcell_4 CSI 0.246 | dry CSI 0.000
+
+mean over 8 test storms (scored against the SIMULATOR, threshold 0.15 m, lakes excluded):
+                 csi    pod    far   rmse  wet_rmse  peak_area_err_pct  maxdepth_csi
+kind                                                                                
+always_dry     0.000  0.000  0.000  0.166     1.004           -100.000         0.000
+nearest_storm  0.501  0.563  0.315  0.094     0.585            -18.263         0.503
+surrogate      0.890  0.932  0.049  0.022     0.143             -1.584         0.877

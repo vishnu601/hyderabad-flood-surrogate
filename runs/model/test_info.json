@@ -1,0 +1,1 @@
+{"n_test_storms": 8, "test_storms": ["real_20201014", "real_20201018", "design_T10_24h", "design_T25_3h", "cell_2", "real_20201014_lowdrain", "cell_12", "cell_18"], "threshold_m": 0.15}
